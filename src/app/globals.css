@@ -69,16 +69,21 @@
   --brand-track: #64748b;
 }
 
-@utility focus-ring {
-  &:focus-visible {
-    outline: 2px solid var(--brand-accent);
-    outline-offset: 2px;
-  }
+.focus-ring:focus:not(:focus-visible),
+.focus-ring-alert:focus:not(:focus-visible),
+html[data-modality="pointer"] .focus-ring:focus,
+html[data-modality="pointer"] .focus-ring:focus-visible,
+html[data-modality="pointer"] .focus-ring-alert:focus,
+html[data-modality="pointer"] .focus-ring-alert:focus-visible {
+  outline: none;
 }
 
-@utility focus-ring-alert {
-  &:focus-visible {
-    outline: 2px solid var(--brand-alert);
-    outline-offset: 2px;
-  }
+.focus-ring:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+.focus-ring-alert:focus-visible {
+  outline: 2px solid var(--brand-alert);
+  outline-offset: 2px;
 }

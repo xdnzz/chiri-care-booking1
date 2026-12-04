@@ -67,7 +67,7 @@ export function ConfirmationStep({
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="font-display text-[length:var(--brand-title)] leading-[1.15] text-ink focus-ring"
+            className="font-display text-[length:var(--brand-title)] leading-[1.15] text-ink outline-none"
           >
             This visit is cancelled
           </h1>
@@ -94,7 +94,7 @@ export function ConfirmationStep({
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="mt-2 font-display text-[length:var(--brand-title)] leading-[1.15] text-ink focus-ring"
+          className="mt-2 font-display text-[length:var(--brand-title)] leading-[1.15] text-ink outline-none"
         >
           {brand.copy.bookedTitle}
         </h1>

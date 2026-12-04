@@ -90,7 +90,7 @@ export function ScheduleStep({
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="mt-3 max-w-xl font-display text-[length:var(--brand-title)] leading-[1.15] text-ink focus-ring"
+          className="mt-3 max-w-xl font-display text-[length:var(--brand-title)] leading-[1.15] text-ink outline-none"
         >
           {brand.copy.scheduleTitle}
         </h1>

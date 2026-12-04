@@ -25,5 +25,11 @@ for (const path of ["/maple", "/pulse"]) {
       expect(ring, rings.join("\n")).not.toContain(" 0px");
     }
     expect(rings.length).toBeGreaterThan(2);
+
+    const head = page.getByRole("button", { name: "Head", exact: true });
+    await head.click();
+    await expect(head).toHaveAttribute("aria-pressed", "true");
+    const clickedOutline = await head.evaluate((el) => getComputedStyle(el).outlineStyle);
+    expect(clickedOutline).not.toBe("solid");
   });
 }

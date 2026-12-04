@@ -15,6 +15,7 @@ import {
   specialtyName,
   staffedIds,
 } from "@/components/booking/matching";
+import { AreaIcon } from "@/components/booking/area-icon";
 import { ConfirmationStep, type VisitReceipt } from "@/components/booking/confirmation-step";
 import { ScheduleStep, type PatientDraft } from "@/components/booking/schedule-step";
 
@@ -141,18 +142,24 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
         : "triage";
   const guided = brand.layout === "guided-summary";
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const skipHeadingFocus = useRef(true);
+  const seenStep = useRef<string | null>(null);
 
   useEffect(() => {
-    if (skipHeadingFocus.current) {
-      skipHeadingFocus.current = false;
+    const step = `${activeStage}:${cancelled}`;
+    if (seenStep.current === null || seenStep.current === step) {
+      seenStep.current = step;
       return;
     }
+    seenStep.current = step;
     headingRef.current?.focus();
   }, [activeStage, cancelled]);
 
-  function openSchedule() {
+  function openSchedule(doctorId?: string) {
     if (!canSchedule || ageState.error) return;
+    if (doctorId) {
+      setDoctorId(doctorId);
+      setSlot(null);
+    }
     setPatient((current) =>
       current.reason.trim() || !symptom ? current : { ...current, reason: symptom.label },
     );
@@ -238,7 +245,7 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="max-w-xl font-display text-[length:var(--brand-title)] leading-[1.15] text-ink focus-ring"
+            className="max-w-xl font-display text-[length:var(--brand-title)] leading-[1.15] text-ink outline-none"
           >
             {brand.copy.introTitle}
           </h1>
@@ -310,17 +317,14 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
             age={matchedAge}
             locations={catalog.locations}
             money={money}
-            onChoose={(id) => {
-              setDoctorId(id);
-              setSlot(null);
-            }}
+            onChoose={(id) => openSchedule(id)}
           />
         ) : null}
-        {canSchedule ? (
+        {!guided && canSchedule ? (
           <button
             type="button"
             disabled={ageState.error != null}
-            onClick={openSchedule}
+            onClick={() => openSchedule()}
             className="inline-flex min-h-[var(--brand-control)] w-fit items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-ring disabled:cursor-not-allowed disabled:opacity-50"
           >
             {chosen ? brand.copy.chooseTime : brand.copy.seeClinicians}
@@ -415,8 +419,8 @@ function SomeoneElse({
         </span>
       </button>
       {on ? (
-        <div id="patient-age">
-          <label className="mt-4 block">
+        <div id="patient-age" className="mt-5 border-t border-line pt-5">
+          <label className="grid max-w-xs gap-2.5">
             <span className="text-sm font-medium text-ink">
               Patient age <span className="font-normal text-muted">Optional</span>
             </span>
@@ -427,10 +431,10 @@ function SomeoneElse({
               autoComplete="off"
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? "patient-age-error" : undefined}
-              className="mt-2 w-full max-w-40 rounded-card border border-line bg-canvas px-3 py-2 text-ink focus-ring"
+              className="min-h-12 w-full rounded-card border-2 border-[var(--brand-track)] bg-canvas px-4 py-3 text-ink focus-ring"
             />
             {error ? (
-              <span id="patient-age-error" role="alert" className="mt-2 block text-sm text-alert">
+              <span id="patient-age-error" role="alert" className="text-sm text-alert">
                 {error}
               </span>
             ) : null}
@@ -479,9 +483,10 @@ function SymptomPath({
             type="button"
             aria-pressed={area?.id === item.id}
             onClick={() => onArea(item.id)}
-            className={`${choiceClass} ${area?.id === item.id ? "border-accent bg-accent text-on-accent" : "border-line bg-surface text-ink hover:bg-canvas"}`}
+            className={`${choiceClass} flex items-center gap-2.5 ${area?.id === item.id ? "border-accent bg-accent text-on-accent" : "border-line bg-surface text-ink hover:bg-canvas"}`}
           >
-            {item.name}
+            <AreaIcon id={item.id} className="size-5 shrink-0" />
+            <span className="min-w-0 break-words">{item.name}</span>
           </button>
         ))}
       </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Geist, Plus_Jakarta_Sans } from "next/font/google";
+import { FocusModality } from "@/components/focus-modality";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -31,7 +32,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${fraunces.variable} ${plusJakarta.variable} ${geist.variable}`}
     >
-      <body className="min-h-dvh bg-canvas font-sans text-ink antialiased">{children}</body>
+      <body className="min-h-dvh bg-canvas font-sans text-ink antialiased">
+        <FocusModality />
+        {children}
+      </body>
     </html>
   );
 }
