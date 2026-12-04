@@ -6,7 +6,7 @@ export function FocusModality() {
   useEffect(() => {
     const root = document.documentElement;
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Tab" || event.key.startsWith("Arrow")) {
+      if (event.key === "Tab" || event.key?.startsWith("Arrow")) {
         root.dataset.modality = "keyboard";
       }
     }
