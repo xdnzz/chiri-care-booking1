@@ -12,7 +12,4 @@ These are the places a first pass was wrong and we changed it.
 
 **Keyboard and names follow WCAG.** Focus rings show for keyboard use, not for clicks. Arrow keys move the start options, and only the selected one stays in the tab order. The other patient’s name is `autocomplete="off"` so it is not treated as the current user. `npx playwright test` runs axe on both clinics.
 
-Full chat logs:
-
-- [cursor-session.md](cursor-session.md)
-- [gemini-session.md](gemini-session.md)
+The full transcript of this build is in [cursor-session.md](cursor-session.md). An external chat was only used for quick initial copy and direction brainstorming before building everything here.
