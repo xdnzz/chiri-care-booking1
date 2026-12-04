@@ -1,6 +1,7 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getBrand } from "@/brand";
-import { GuidedSummary } from "@/components/brand/guided-summary";
+import { TriageFallback, TriagePanel } from "@/components/booking/triage-panel";
 
 export const instant = false;
 
@@ -13,5 +14,9 @@ export default async function BrandPage({
   const brand = getBrand(brandId);
   if (!brand) notFound();
 
-  return <GuidedSummary brand={brand} />;
+  return (
+    <Suspense fallback={<TriageFallback />}>
+      <TriagePanel brand={brand} />
+    </Suspense>
+  );
 }

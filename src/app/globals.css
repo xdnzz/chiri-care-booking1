@@ -12,6 +12,9 @@
   --color-line: var(--brand-line);
   --color-chip: var(--brand-chip);
   --color-on-chip: var(--brand-on-chip);
+  --color-alert: var(--brand-alert);
+  --color-alert-bg: var(--brand-alert-bg);
+  --color-on-alert: var(--brand-on-alert);
   --radius-card: var(--brand-radius);
 }
 
@@ -29,6 +32,9 @@
   --brand-line: #d9d0c1;
   --brand-chip: #e4efe7;
   --brand-on-chip: #1b4332;
+  --brand-alert: #9f2d2d;
+  --brand-alert-bg: #f8ece8;
+  --brand-on-alert: #fffdf8;
   --brand-radius: 1.25rem;
   --brand-control: 3.25rem;
   --brand-card-pad: 1.25rem;
@@ -50,6 +56,9 @@
   --brand-line: #e2e8f0;
   --brand-chip: #ecfdf5;
   --brand-on-chip: #059669;
+  --brand-alert: #b91c1c;
+  --brand-alert-bg: #fef2f2;
+  --brand-on-alert: #ffffff;
   --brand-radius: 0.75rem;
   --brand-control: 2.5rem;
   --brand-card-pad: 1rem;
