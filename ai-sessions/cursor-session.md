@@ -1,7 +1,5 @@
-# Cursor Session Transcript
-
 # Next.js multi-brand setup
-_Exported on 12/4/2026 at 11:29:39 GMT-3 from Grok Build (3.32.24)_
+_Exported on 12/4/2026 at 11:33:39 GMT-3 from Grok Build (3.32.24)_
 
 ---
 
@@ -536,4 +534,20 @@ I’ll add the two transcript placeholders, list them in the session notes, and 
 The transcript placeholders are on `origin/main`, and the branch is up to date.
 
 `ai-sessions/cursor-session.md` and `ai-sessions/gemini-session.md` each contain only their heading, and `ai-sessions/README.md` links to both. That update is `f0e7607`. The push sent `da7fc1b..f0e7607` to `https://github.com/xdnzz/chiri-care-booking1`.
+
+---
+
+**User**
+
+delete ai-sessions/gemini-session.md so we keep a single, clean transcript (ai-sessions/cursor-session.md) in the folder without clutter. update ai-sessions/README.md to reference only cursor-session.md (with a brief one-line note that an external chat was only used for quick initial copy/direction brainstorming before building everything here), commit all changes in ai-sessions/, and push to main
+
+---
+
+**Grok Build**
+
+I’ll remove the Gemini transcript, point the session notes at the Cursor log only, then commit that folder and push it to `main`.
+
+`ai-sessions/` now holds one transcript, and `main` is up to date with `origin/main`.
+
+`ai-sessions/gemini-session.md` is gone. `ai-sessions/README.md` points only at `cursor-session.md`, with a one-line note that an external chat was used for early copy and direction brainstorming before the build happened here. That change is `a7f1bcd`, pushed as `f0e7607..a7f1bcd`.
 

@@ -21,6 +21,28 @@ Start from a body area and a symptom, or jump straight to a specialty. Emergency
 
 Booking for someone else takes an optional age. That age only hides clinicians who do not see it. Doctors who are not taking new patients stay on the list, marked as closed. Empty calendars stay visible too.
 
-After a time is held, the confirmation is a checklist of that specialty’s preparation notes, plus how to reach the building: step-free access, parking, and public transport, including when a clinic has none of those. Reschedule and cancel put the time back.
+The signature moment is the confirmation, not a receipt. It turns that specialty’s preparation notes into a checklist, and it states step-free access, parking, and public transport, including when a clinic has none of those. Reschedule and cancel put the time back.
 
-Why the two clinics differ, and what we deliberately did not build, is in [DIRECTION.md](DIRECTION.md). Where the drafts were overridden is in [ai-sessions/](ai-sessions/).
+## Decisions
+
+- Both clinics share one page. Voice, type, and layout come from brand config and CSS tokens.
+- The audience notes in `brands.json` stay off the screen. Headings are written for patients.
+- An optional age filters clinicians. It is not sent with the booking.
+- A taken time, or a dropped connection, keeps the names and asks the patient to continue.
+- Doctors who are closed to new patients, and doctors with no open times, stay on the list.
+
+## Left out
+
+Bookings are not saved. They live in memory and disappear when the server restarts. There are no accounts, payments, or reminders.
+
+The mock API does not enforce age, new-patient status, or emergencies. The interface does.
+
+## Later
+
+Persist a booking past a restart. A third clinic, when there is one, should be a config entry and a token block, not a new screen.
+
+## Time
+
+About 10 hours on 4 December 2026, from the first commit at 02:07 through this submission pass.
+
+Why the two clinics differ is in [DIRECTION.md](DIRECTION.md). Where the drafts were overridden is in [ai-sessions/](ai-sessions/).

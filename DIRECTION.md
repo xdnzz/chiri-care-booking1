@@ -28,7 +28,7 @@ A third clinic should be a voice in `brands.json`, a `withVoice` entry, and a `[
 
 `mockConfig` stays at 300–1200ms latency, a 10% error rate, and a contested slot on every sixth id. We did not edit the dataset to make the edge cases go away.
 
-Source files have no comments. Names carry the meaning. Commits follow Conventional Commits.
+Source files have no comments. Names carry the meaning. Commits follow Conventional Commits. `npx playwright test` runs axe on both clinics.
 
 ## Left out
 
@@ -38,14 +38,24 @@ The API does not enforce new-patient status, age, video eligibility, or urgency.
 
 Checklist ticks are not saved. Refreshing the page loses the visit, the names, and the ticks.
 
-There is no test suite. We checked the flows in the browser, including a 375px width for long names, then `npm run build`.
-
 English only. No third clinic was added, on purpose. The path for one is the config and the tokens, not a new screen.
+
+## Discarded
+
+Separate routes for triage, the clinician list, and confirmation. The names were lost between pages, so the visit stays on `/[brand]`.
+
+Pulse as a black page with lime pills. It read as a game, so the clinic is light and emerald is only used for video.
 
 ## Design references
 
-Maple is the neighborhood clinic: warm paper, forest ink, large targets, a serif headline. Display is Fraunces, body is Plus Jakarta Sans. Canvas `#f4f0e6`, cards `#fffdf8`, accent `#1b4332`. Controls are 3.25rem, radius 1.25rem, and the visit summary stays beside the steps on a wide screen.
+- [Fraunces](https://fonts.google.com/specimen/Fraunces), Maple’s headline.
+- [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans), Maple’s body text.
+- [Geist](https://vercel.com/font), Pulse’s headline and body.
+- [Apple emoji artwork](https://github.com/iamcal/emoji-data), via `emoji-datasource-apple` 15.1.2, for the body areas.
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/) focus visibility and contrast, checked with [axe-core](https://github.com/dequelabs/axe-core).
 
-Pulse was first drawn as black with lime pills. That read as a game, so it was redrawn as a light clinic: canvas `#F5F6F8`, white cards, borders `#E2E8F0`, ink `#0F1115`. Video badges use emerald `#047857` on `#ECFDF5`, darkened just enough for the small label to clear contrast. Geist is both the headline and the body. Controls are 2.5rem, radius 0.75rem, and the page is a single column with the next times on the card.
+Maple is the neighborhood clinic: warm paper, forest ink, large targets. Canvas `#f4f0e6`, cards `#fffdf8`, accent `#1b4332`. Controls are 3.25rem, radius 1.25rem, and the visit summary stays beside the steps on a wide screen.
+
+Pulse sits on canvas `#F5F6F8`, with white cards, borders `#E2E8F0`, and ink `#0F1115`. Video badges use emerald `#047857` on `#ECFDF5`, darkened just enough for the small label to clear contrast. Controls are 2.5rem, radius 0.75rem, and the page is a single column with the next times on the card.
 
 The keywords in the header — Trusted, Calm, Personal and Fast, Bold, Modern — are the only brief language we kept visible. Everything else was rewritten as something a patient would actually read.
