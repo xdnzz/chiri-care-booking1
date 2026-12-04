@@ -55,3 +55,32 @@ export function placeLabel(doctor: Doctor, locations: Location[]): string | null
   if (!location) return null;
   return `${location.name}, ${location.city}`;
 }
+
+export function practiceLabel(years: number | null): string | null {
+  if (years == null) return null;
+  return years === 1 ? "1 year in practice" : `${years} years in practice`;
+}
+
+export function speaksLabel(languages: string[]): string | null {
+  if (languages.length === 0) return null;
+  return `Speaks ${joinNames(languages)}`;
+}
+
+export function slotWhen(start: string): { day: string; time: string } {
+  const date = new Date(start);
+  return {
+    day: new Intl.DateTimeFormat("en-GB", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+    }).format(date),
+    time: new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(date),
+  };
+}
+
+export function nextOpenSlot<T extends { start: string }>(slots: T[], takenStart: string): T | null {
+  return slots.find((slot) => slot.start > takenStart) ?? slots[0] ?? null;
+}

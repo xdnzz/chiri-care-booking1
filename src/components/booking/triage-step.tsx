@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Phone } from "lucide-react";
 import type { BrandConfig } from "@/brand";
-import type { BodyArea, Doctor, Location, Specialty, Symptom } from "@/data/api";
+import type { BodyArea, Doctor, Location, Slot, Specialty, Symptom } from "@/data/api";
 import {
   ageRangeLabel,
   clinicianName,
@@ -11,9 +11,11 @@ import {
   placeLabel,
   readAge,
   seesAge,
+  slotWhen,
   specialtyName,
   staffedIds,
 } from "@/components/booking/matching";
+import { ScheduleStep, type PatientDraft } from "@/components/booking/schedule-step";
 
 export interface TriageCatalog {
   bodyAreas: BodyArea[];
@@ -27,7 +29,7 @@ export interface TriageCatalog {
 type Path = "symptom" | "specialty";
 
 const choiceClass =
-  "min-h-[var(--brand-control)] w-full rounded-card border px-4 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed";
+  "min-h-[var(--brand-control)] w-full min-w-0 rounded-card border px-4 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed";
 
 export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: TriageCatalog }) {
   const [path, setPath] = useState<Path>("symptom");
@@ -37,6 +39,20 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
   const [doctorId, setDoctorId] = useState<string | null>(null);
   const [forSomeoneElse, setForSomeoneElse] = useState(false);
   const [ageValue, setAgeValue] = useState("");
+  const [stage, setStage] = useState<"triage" | "schedule" | "booked">("triage");
+  const [slot, setSlot] = useState<Slot | null>(null);
+  const [patient, setPatient] = useState<PatientDraft>({
+    firstName: "",
+    lastName: "",
+    bookedBy: "",
+    reason: "",
+  });
+  const [receipt, setReceipt] = useState<{
+    id: string;
+    start: string;
+    mode: Slot["mode"];
+    doctorId: string;
+  } | null>(null);
 
   const ageState = forSomeoneElse ? readAge(ageValue) : { age: null, error: null };
   const area = catalog.bodyAreas.find((item) => item.id === areaId) ?? null;
@@ -52,37 +68,44 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
     maximumFractionDigits: 0,
   });
 
+  function clearSchedule() {
+    setDoctorId(null);
+    setSlot(null);
+    setReceipt(null);
+    setStage("triage");
+  }
+
   function choosePath(next: Path) {
     setPath(next);
     setAreaId(null);
     setSymptomId(null);
     setSpecialtyId(null);
-    setDoctorId(null);
+    clearSchedule();
   }
 
   function chooseArea(id: string) {
     setAreaId(id);
     setSymptomId(null);
     setSpecialtyId(null);
-    setDoctorId(null);
+    clearSchedule();
   }
 
   function chooseSymptom(next: Symptom) {
     setSymptomId(next.id);
-    setDoctorId(null);
     const open = staffedIds(next.specialtyIds, catalog.doctors);
     setSpecialtyId(next.urgency === "emergency" || open.length !== 1 ? null : open[0]);
+    clearSchedule();
   }
 
   function chooseSpecialty(id: string) {
     setSpecialtyId(id);
-    setDoctorId(null);
+    clearSchedule();
   }
 
   function toggleSomeoneElse() {
     setForSomeoneElse((current) => !current);
     setAgeValue("");
-    setDoctorId(null);
+    clearSchedule();
   }
 
   const matchedAge = ageState.age;
@@ -96,10 +119,75 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
   const bookable = ageMatched.filter((doctor) => doctor.acceptsNewPatients);
   const closed = ageMatched.filter((doctor) => !doctor.acceptsNewPatients);
   const chosen = bookable.find((doctor) => doctor.id === doctorId) ?? null;
+  const canSchedule =
+    specialty != null &&
+    symptom?.urgency !== "emergency" &&
+    staffedIds([specialty.id], catalog.doctors).length > 0;
+  const summaryDoctor =
+    (receipt ? catalog.doctors.find((doctor) => doctor.id === receipt.doctorId) : null) ?? chosen;
+  const timeLabel = receipt
+    ? visitTime(receipt.start, receipt.mode)
+    : slot
+      ? visitTime(slot.start, slot.mode)
+      : "Not chosen yet";
+  const activeStage =
+    stage === "booked" && receipt
+      ? "booked"
+      : stage === "schedule" && canSchedule && ageState.error == null
+        ? "schedule"
+        : "triage";
+
+  function openSchedule() {
+    if (!canSchedule || ageState.error) return;
+    setPatient((current) =>
+      current.reason.trim() || !symptom ? current : { ...current, reason: symptom.label },
+    );
+    setReceipt(null);
+    setStage("schedule");
+  }
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl gap-[var(--brand-gap)] px-5 py-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-      <div className="grid gap-[var(--brand-gap)]">
+    <div className="mx-auto grid w-full min-w-0 max-w-6xl gap-[var(--brand-gap)] px-5 py-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+      <div className="grid min-w-0 gap-[var(--brand-gap)]">
+        {activeStage === "schedule" && specialty ? (
+          <ScheduleStep
+            specialty={specialty}
+            symptom={symptom}
+            bookable={bookable}
+            closed={closed}
+            locations={catalog.locations}
+            currency={catalog.currency}
+            age={matchedAge}
+            forSomeoneElse={forSomeoneElse}
+            doctorId={chosen?.id ?? null}
+            slotId={slot?.id ?? null}
+            patient={patient}
+            onBack={() => setStage("triage")}
+            onDoctor={(id) => {
+              setDoctorId(id);
+              setSlot(null);
+            }}
+            onSlot={setSlot}
+            onPatient={setPatient}
+            onBooked={(next) => {
+              setReceipt(next);
+              setSlot(null);
+              setStage("booked");
+            }}
+          />
+        ) : activeStage === "booked" && receipt && summaryDoctor ? (
+          <BookingReceipt
+            doctor={summaryDoctor}
+            locations={catalog.locations}
+            receipt={receipt}
+            onAnother={() => {
+              setReceipt(null);
+              setSlot(null);
+              setStage("schedule");
+            }}
+          />
+        ) : (
+        <>
         <section>
           <h1 className="max-w-xl font-display text-[length:var(--brand-title)] leading-[1.15] text-ink">
             What do you need help with?
@@ -131,9 +219,10 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
           ageValue={ageValue}
           error={ageState.error}
           onToggle={toggleSomeoneElse}
-          onAgeChange={(value) => {
+            onAgeChange={(value) => {
             setAgeValue(value);
             setDoctorId(null);
+            setSlot(null);
           }}
         />
 
@@ -166,19 +255,36 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
             age={matchedAge}
             locations={catalog.locations}
             money={money}
-            onChoose={setDoctorId}
+            onChoose={(id) => {
+              setDoctorId(id);
+              setSlot(null);
+            }}
           />
         ) : null}
+        {canSchedule ? (
+          <button
+            type="button"
+            disabled={ageState.error != null}
+            onClick={openSchedule}
+            className="inline-flex min-h-[var(--brand-control)] w-fit items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {chosen ? "Choose a time" : "See clinicians and times"}
+          </button>
+        ) : null}
+        </>
+        )}
       </div>
 
       <VisitSummary
         brand={brand}
         symptom={symptom}
         specialty={specialty}
-        doctor={chosen}
+        doctor={summaryDoctor}
         locations={catalog.locations}
         forSomeoneElse={forSomeoneElse}
         age={matchedAge}
+        patient={patient}
+        timeLabel={timeLabel}
       />
     </div>
   );
@@ -542,7 +648,7 @@ function DoctorList({
             : `No clinician in ${specialty.name} is taking new patients aged ${age}.`}
         </p>
       ) : null}
-      <div className="grid gap-2">
+      <div className="grid min-w-0 gap-2">
         {bookable.map((doctor) => (
           <DoctorCard
             key={doctor.id}
@@ -590,11 +696,11 @@ function DoctorCard({
   const video = doctor.offersVideo && specialty.videoEligible;
   const body = (
     <>
-      <span className="flex items-baseline justify-between gap-3">
-        <span className="font-medium">{clinicianName(doctor)}</span>
-        <span className="shrink-0 text-sm">{money.format(doctor.fee)}</span>
+      <span className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3">
+        <span className="min-w-0 break-words font-medium">{clinicianName(doctor)}</span>
+        <span className="text-sm">{money.format(doctor.fee)}</span>
       </span>
-      <span className={`mt-1 block text-sm ${pressed ? "text-current" : "text-muted"}`}>
+      <span className={`mt-1 block break-words text-sm ${pressed ? "text-current" : "text-muted"}`}>
         {[place, ageRangeLabel(doctor.patientAges)].filter((part) => Boolean(part)).join(" · ")}
       </span>
       {video ? (
@@ -608,7 +714,7 @@ function DoctorCard({
 
   if (unavailable) {
     return (
-      <div className="rounded-card border border-line bg-surface p-[var(--brand-card-pad)] text-ink">
+      <div className="min-w-0 rounded-card border border-line bg-surface p-[var(--brand-card-pad)] text-ink">
         {body}
       </div>
     );
@@ -634,6 +740,8 @@ function VisitSummary({
   locations,
   forSomeoneElse,
   age,
+  patient,
+  timeLabel,
 }: {
   brand: BrandConfig;
   symptom: Symptom | null;
@@ -642,20 +750,29 @@ function VisitSummary({
   locations: Location[];
   forSomeoneElse: boolean;
   age: number | null;
+  patient: PatientDraft;
+  timeLabel: string;
 }) {
-  const patient = !forSomeoneElse
+  const named = [patient.firstName.trim(), patient.lastName.trim()].filter((part) => Boolean(part));
+  const who = !forSomeoneElse
     ? "You"
     : age == null
       ? "Someone else"
       : `Someone else, age ${age}`;
+  const patientLabel =
+    named.length > 0
+      ? forSomeoneElse && patient.bookedBy.trim()
+        ? `${named.join(" ")}, booked by ${patient.bookedBy.trim()}`
+        : named.join(" ")
+      : who;
   const place = doctor ? placeLabel(doctor, locations) : null;
   const rows = [
-    { label: "Patient", value: patient },
+    { label: "Patient", value: patientLabel },
     { label: "Concern", value: symptom?.label ?? "Not chosen yet" },
     { label: "Department", value: specialty?.name ?? "Not chosen yet" },
     { label: "Clinician", value: doctor ? clinicianName(doctor) : "Not chosen yet" },
     { label: "Place", value: place ?? "Not chosen yet" },
-    { label: "Time", value: "Not chosen yet" },
+    { label: "Time", value: timeLabel },
   ];
 
   return (
@@ -665,14 +782,50 @@ function VisitSummary({
         <p className="mt-2 text-muted">This stays beside you while you choose.</p>
         <dl className="mt-4 divide-y divide-line">
           {rows.map((row) => (
-            <div key={row.label} className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="text-muted">{row.label}</dt>
-              <dd className="text-right text-ink">{row.value}</dd>
+            <div key={row.label} className="flex min-w-0 items-baseline justify-between gap-4 py-3">
+              <dt className="shrink-0 text-muted">{row.label}</dt>
+              <dd className="min-w-0 break-words text-right text-ink">{row.value}</dd>
             </div>
           ))}
         </dl>
         <p className="mt-4 text-sm leading-relaxed text-muted">{brand.patients}</p>
       </div>
     </aside>
+  );
+}
+
+function visitTime(start: string, mode: Slot["mode"]): string {
+  const when = slotWhen(start);
+  return `${when.day}, ${when.time} · ${mode === "video" ? "Video" : "In person"}`;
+}
+
+function BookingReceipt({
+  doctor,
+  locations,
+  receipt,
+  onAnother,
+}: {
+  doctor: Doctor;
+  locations: Location[];
+  receipt: { id: string; start: string; mode: Slot["mode"] };
+  onAnother: () => void;
+}) {
+  const place = placeLabel(doctor, locations);
+  return (
+    <section className="min-w-0 rounded-card border border-line bg-surface p-[var(--brand-card-pad)]">
+      <h1 className="font-display text-[length:var(--brand-title)] leading-[1.15] text-ink">Your visit is booked</h1>
+      <p className="mt-3 break-words text-ink">
+        {visitTime(receipt.start, receipt.mode)} with {clinicianName(doctor)}
+        {place ? ` at ${place}` : ""}.
+      </p>
+      <p className="mt-2 break-words text-sm text-muted">Reference {receipt.id}</p>
+      <button
+        type="button"
+        onClick={onAnother}
+        className="mt-4 inline-flex min-h-[var(--brand-control)] items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        Choose another time
+      </button>
+    </section>
   );
 }
