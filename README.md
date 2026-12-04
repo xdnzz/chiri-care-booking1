@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-`npm run build` compiles the production app. `npm run lint` checks the source.
+`npm run build` compiles the production app. `npm run lint` checks the source. `npx playwright test` checks Maple and Pulse for keyboard focus and axe violations.
 
 The clinic data and the fake network live in `src/data/`. Nothing is persisted. Restarting the dev server clears every booking.
 
@@ -23,4 +23,4 @@ Booking for someone else takes an optional age. That age only hides clinicians w
 
 After a time is held, the confirmation is a checklist of that specialty’s preparation notes, plus how to reach the building: step-free access, parking, and public transport, including when a clinic has none of those. Reschedule and cancel put the time back.
 
-Why the two clinics differ, and what we deliberately did not build, is in [DIRECTION.md](DIRECTION.md).
+Why the two clinics differ, and what we deliberately did not build, is in [DIRECTION.md](DIRECTION.md). Where the drafts were overridden is in [ai-sessions/](ai-sessions/).
