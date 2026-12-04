@@ -9,7 +9,7 @@ export default function NotFound() {
       <p className="text-muted">Choose a clinic to book a visit.</p>
       <Link
         href={`/${clinic.id}`}
-        className="inline-flex min-h-[var(--brand-control)] w-fit items-center rounded-full bg-accent px-5 font-medium text-on-accent"
+        className="inline-flex min-h-[var(--brand-control)] w-fit items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-ring"
       >
         Go to {clinic.shortName}
       </Link>

@@ -41,6 +41,7 @@
   --brand-gap: 1.5rem;
   --brand-title: clamp(2.4rem, 4vw, 3.5rem);
   --brand-shadow: 0 18px 40px rgb(27 67 50 / 0.08);
+  --brand-track: #7d756a;
 }
 
 [data-brand="pulse"] {
@@ -55,7 +56,7 @@
   --brand-on-accent: #ffffff;
   --brand-line: #e2e8f0;
   --brand-chip: #ecfdf5;
-  --brand-on-chip: #059669;
+  --brand-on-chip: #047857;
   --brand-alert: #b91c1c;
   --brand-alert-bg: #fef2f2;
   --brand-on-alert: #ffffff;
@@ -65,4 +66,19 @@
   --brand-gap: 0.75rem;
   --brand-title: 2rem;
   --brand-shadow: 0 1px 2px rgb(15 17 21 / 0.05);
+  --brand-track: #64748b;
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 2px;
+  }
+}
+
+@utility focus-ring-alert {
+  &:focus-visible {
+    outline: 2px solid var(--brand-alert);
+    outline-offset: 2px;
+  }
 }

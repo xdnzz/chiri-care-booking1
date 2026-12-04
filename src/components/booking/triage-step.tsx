@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Phone } from "lucide-react";
 import type { BrandConfig, BrandCopy } from "@/brand";
 import type { BodyArea, Doctor, Location, Slot, Specialty, Symptom } from "@/data/api";
@@ -30,7 +30,7 @@ export interface TriageCatalog {
 type Path = "symptom" | "specialty";
 
 const choiceClass =
-  "min-h-[var(--brand-control)] w-full min-w-0 rounded-card border px-4 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed";
+  "min-h-[var(--brand-control)] w-full min-w-0 rounded-card border px-4 py-3 text-left focus-ring disabled:cursor-not-allowed";
 
 export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: TriageCatalog }) {
   const [path, setPath] = useState<Path>("symptom");
@@ -140,6 +140,16 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
         ? "schedule"
         : "triage";
   const guided = brand.layout === "guided-summary";
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const skipHeadingFocus = useRef(true);
+
+  useEffect(() => {
+    if (skipHeadingFocus.current) {
+      skipHeadingFocus.current = false;
+      return;
+    }
+    headingRef.current?.focus();
+  }, [activeStage, cancelled]);
 
   function openSchedule() {
     if (!canSchedule || ageState.error) return;
@@ -163,6 +173,7 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
       <div className="grid min-w-0 gap-[var(--brand-gap)]">
         {activeStage === "schedule" && specialty ? (
           <ScheduleStep
+            headingRef={headingRef}
             brand={brand}
             specialty={specialty}
             symptom={symptom}
@@ -197,6 +208,7 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
           />
         ) : activeStage === "booked" && receipt && summaryDoctor && specialty ? (
           <ConfirmationStep
+            headingRef={headingRef}
             brand={brand}
             specialty={specialty}
             doctor={summaryDoctor}
@@ -223,7 +235,11 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
         ) : (
         <>
         <section>
-          <h1 className="max-w-xl font-display text-[length:var(--brand-title)] leading-[1.15] text-ink">
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
+            className="max-w-xl font-display text-[length:var(--brand-title)] leading-[1.15] text-ink focus-ring"
+          >
             {brand.copy.introTitle}
           </h1>
           <p className="mt-3 max-w-xl text-muted">{brand.copy.introBody}</p>
@@ -305,7 +321,7 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
             type="button"
             disabled={ageState.error != null}
             onClick={openSchedule}
-            className="inline-flex min-h-[var(--brand-control)] w-fit items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-[var(--brand-control)] w-fit items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-ring disabled:cursor-not-allowed disabled:opacity-50"
           >
             {chosen ? brand.copy.chooseTime : brand.copy.seeClinicians}
           </button>
@@ -380,15 +396,18 @@ function SomeoneElse({
         type="button"
         role="switch"
         aria-checked={on}
+        aria-expanded={on}
+        aria-controls={on ? "patient-age" : undefined}
         onClick={onToggle}
-        className="flex min-h-[var(--brand-control)] w-full items-center justify-between gap-4 text-left"
+        className="flex min-h-[var(--brand-control)] w-full items-center justify-between gap-4 text-left focus-ring"
       >
         <span>
           <span className="block font-medium text-ink">{title}</span>
           <span className="mt-1 block text-sm text-muted">{detail}</span>
         </span>
         <span
-          className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full ${on ? "bg-accent" : "bg-line"}`}
+          aria-hidden="true"
+          className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full ${on ? "bg-accent" : "bg-[var(--brand-track)]"}`}
         >
           <span
             className={`inline-block size-5 rounded-full bg-surface ${on ? "translate-x-6" : "translate-x-1"}`}
@@ -396,25 +415,27 @@ function SomeoneElse({
         </span>
       </button>
       {on ? (
-        <label className="mt-4 block">
-          <span className="text-sm font-medium text-ink">
-            Patient age <span className="font-normal text-muted">Optional</span>
-          </span>
-          <input
-            value={ageValue}
-            onChange={(event) => onAgeChange(event.target.value)}
-            inputMode="numeric"
-            autoComplete="off"
-            aria-invalid={error ? true : undefined}
-            aria-describedby={error ? "patient-age-error" : undefined}
-            className="mt-2 w-full max-w-40 rounded-card border border-line bg-canvas px-3 py-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          />
-          {error ? (
-            <span id="patient-age-error" className="mt-2 block text-sm text-alert">
-              {error}
+        <div id="patient-age">
+          <label className="mt-4 block">
+            <span className="text-sm font-medium text-ink">
+              Patient age <span className="font-normal text-muted">Optional</span>
             </span>
-          ) : null}
-        </label>
+            <input
+              value={ageValue}
+              onChange={(event) => onAgeChange(event.target.value)}
+              inputMode="numeric"
+              autoComplete="off"
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? "patient-age-error" : undefined}
+              className="mt-2 w-full max-w-40 rounded-card border border-line bg-canvas px-3 py-2 text-ink focus-ring"
+            />
+            {error ? (
+              <span id="patient-age-error" role="alert" className="mt-2 block text-sm text-alert">
+                {error}
+              </span>
+            ) : null}
+          </label>
+        </div>
       ) : null}
     </section>
   );
@@ -552,7 +573,7 @@ function SymptomPath({
       ) : null}
       {symptom && symptom.urgency !== "emergency" && openIds.length === 1 && specialty ? (
         <div>
-          <p className="text-ink">
+          <p className="text-ink" role="status">
             Department: <span className="font-medium">{specialty.name}</span>
           </p>
           {closedIds.length > 0 ? (
@@ -620,7 +641,7 @@ function EmergencyAlert({ advice }: { advice: string | undefined }) {
       </p>
       <a
         href="tel:112"
-        className="mt-4 inline-flex min-h-[var(--brand-control)] items-center gap-2 rounded-full bg-alert px-5 font-medium text-on-alert focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alert"
+        className="mt-4 inline-flex min-h-[var(--brand-control)] items-center gap-2 rounded-full bg-alert px-5 font-medium text-on-alert focus-ring-alert"
       >
         <Phone className="size-4" aria-hidden="true" />
         Call 112
@@ -647,7 +668,7 @@ function DeadEnd({
       <button
         type="button"
         onClick={onAction}
-        className="mt-4 inline-flex min-h-[var(--brand-control)] items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="mt-4 inline-flex min-h-[var(--brand-control)] items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-ring"
       >
         {action}
       </button>

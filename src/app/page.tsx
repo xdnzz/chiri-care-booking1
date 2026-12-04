@@ -10,7 +10,7 @@ export default function Home() {
           <Link
             key={brand.id}
             href={`/${brand.id}`}
-            className="inline-flex min-h-[var(--brand-control)] items-center rounded-full bg-accent px-5 font-medium text-on-accent"
+            className="inline-flex min-h-[var(--brand-control)] items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-ring"
           >
             {brand.shortName}
           </Link>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, useTransition, type FormEvent, type KeyboardEvent, type Ref } from "react";
 import { ArrowLeft } from "lucide-react";
 import type { BrandConfig } from "@/brand";
 import type { Doctor, Location, Slot, Specialty, Symptom } from "@/data/api";
@@ -23,9 +23,10 @@ export interface PatientDraft {
 }
 
 const choiceClass =
-  "min-h-[var(--brand-control)] w-full min-w-0 rounded-card border px-4 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "min-h-[var(--brand-control)] w-full min-w-0 rounded-card border px-4 py-3 text-left focus-ring";
 
 export function ScheduleStep({
+  headingRef,
   brand,
   specialty,
   symptom,
@@ -46,6 +47,7 @@ export function ScheduleStep({
   onPatient,
   onBooked,
 }: {
+  headingRef: Ref<HTMLHeadingElement>;
   brand: BrandConfig;
   specialty: Specialty;
   symptom: Symptom | null;
@@ -80,12 +82,16 @@ export function ScheduleStep({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex min-h-[var(--brand-control)] items-center gap-2 rounded-full px-1 text-sm font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex min-h-[var(--brand-control)] items-center gap-2 rounded-full px-1 text-sm font-medium text-ink focus-ring"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Back
         </button>
-        <h1 className="mt-3 max-w-xl font-display text-[length:var(--brand-title)] leading-[1.15] text-ink">
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className="mt-3 max-w-xl font-display text-[length:var(--brand-title)] leading-[1.15] text-ink focus-ring"
+        >
           {brand.copy.scheduleTitle}
         </h1>
         <p className="mt-3 max-w-xl text-muted">
@@ -434,7 +440,7 @@ function SelectedDoctor({
                 setLoadError(null);
                 setAttempt((current) => current + 1);
               }}
-              className="inline-flex min-h-[var(--brand-control)] w-fit items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-[var(--brand-control)] w-fit items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-ring"
             >
               Try again
             </button>
@@ -464,7 +470,7 @@ function SelectedDoctor({
                     tabIndex={selected || (!slotId && slot.id === visible[0]?.id) ? 0 : -1}
                     onClick={() => chooseSlot(slot)}
                     onKeyDown={onSlotKeyDown}
-                    className={`inline-flex max-w-full min-h-10 items-center gap-2 whitespace-nowrap rounded-full border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selected ? "border-accent bg-accent text-on-accent" : "border-line bg-canvas text-ink hover:bg-surface"}`}
+                    className={`inline-flex max-w-full min-h-10 items-center gap-2 whitespace-nowrap rounded-full border px-3 py-2 text-sm focus-ring ${selected ? "border-accent bg-accent text-on-accent" : "border-line bg-canvas text-ink hover:bg-surface"}`}
                   >
                     <span className="font-medium">
                       {when.day} · {when.time}
@@ -479,8 +485,9 @@ function SelectedDoctor({
             {slots.length > previewLimit && !selectedBeyondPreview ? (
               <button
                 type="button"
+                aria-expanded={moreTimes}
                 onClick={() => setMoreTimes((current) => !current)}
-                className="w-fit text-sm font-medium text-ink underline decoration-line underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="w-fit text-sm font-medium text-ink underline decoration-line underline-offset-4 focus-ring"
               >
                 {moreTimes ? "Fewer times" : "More times"}
               </button>
@@ -509,7 +516,7 @@ function SelectedDoctor({
                         tabIndex={selected || (!slotId && slot.id === visible[0]?.id) ? 0 : -1}
                         onClick={() => chooseSlot(slot)}
                         onKeyDown={onSlotKeyDown}
-                        className={`min-h-[var(--brand-control)] min-w-0 rounded-card border px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selected ? "border-accent bg-accent text-on-accent" : "border-line bg-canvas text-ink hover:bg-surface"}`}
+                        className={`min-h-[var(--brand-control)] min-w-0 rounded-card border px-3 py-2 text-left focus-ring ${selected ? "border-accent bg-accent text-on-accent" : "border-line bg-canvas text-ink hover:bg-surface"}`}
                       >
                         <span className="block font-medium">{when.time}</span>
                         <span className={`mt-1 block text-sm ${selected ? "text-current" : "text-muted"}`}>
@@ -567,7 +574,7 @@ function SelectedDoctor({
             <button
               type="submit"
               disabled={pending || !slotId}
-              className="inline-flex min-h-[var(--brand-control)] w-fit items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[var(--brand-control)] w-fit items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-ring disabled:cursor-not-allowed disabled:opacity-50"
             >
               {pending ? "Booking this time…" : "Book this time"}
             </button>
@@ -600,7 +607,7 @@ function Field({
         value={value}
         autoComplete={autoComplete}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-2 w-full min-w-0 rounded-card border border-line bg-canvas px-3 py-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="mt-2 w-full min-w-0 rounded-card border border-line bg-canvas px-3 py-2 text-ink focus-ring"
       />
     </label>
   );

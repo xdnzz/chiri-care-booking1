@@ -44,8 +44,11 @@ async function loadCatalog(): Promise<TriageCatalog | { message: string }> {
 export function TriageFallback() {
   return (
     <div className="mx-auto grid w-full max-w-6xl gap-3 px-5 py-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
-      <div className="h-64 animate-pulse rounded-card border border-line bg-surface" />
-      <div className="h-64 animate-pulse rounded-card border border-line bg-surface" />
+      <p className="sr-only" role="status">
+        Loading the booking form.
+      </p>
+      <div aria-hidden="true" className="h-64 animate-pulse rounded-card border border-line bg-surface" />
+      <div aria-hidden="true" className="h-64 animate-pulse rounded-card border border-line bg-surface" />
     </div>
   );
 }
@@ -53,7 +56,11 @@ export function TriageFallback() {
 export async function TriagePanel({ brand }: { brand: BrandConfig }) {
   const catalog = await loadCatalog();
   if ("message" in catalog) {
-    return <p className="mx-auto w-full max-w-6xl px-5 py-8 text-ink">{catalog.message}</p>;
+    return (
+      <p role="alert" className="mx-auto w-full max-w-6xl px-5 py-8 text-ink">
+        {catalog.message}
+      </p>
+    );
   }
   return <TriageStep brand={brand} catalog={catalog} />;
 }

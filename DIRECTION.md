@@ -46,6 +46,6 @@ English only. No third clinic was added, on purpose. The path for one is the con
 
 Maple is the neighborhood clinic: warm paper, forest ink, large targets, a serif headline. Display is Fraunces, body is Plus Jakarta Sans. Canvas `#f4f0e6`, cards `#fffdf8`, accent `#1b4332`. Controls are 3.25rem, radius 1.25rem, and the visit summary stays beside the steps on a wide screen.
 
-Pulse was first drawn as black with lime pills. That read as a game, so it was redrawn as a light clinic: canvas `#F5F6F8`, white cards, borders `#E2E8F0`, ink `#0F1115`. Video is emerald `#059669` on `#ECFDF5`. Geist is both the headline and the body. Controls are 2.5rem, radius 0.75rem, and the page is a single column with the next times on the card.
+Pulse was first drawn as black with lime pills. That read as a game, so it was redrawn as a light clinic: canvas `#F5F6F8`, white cards, borders `#E2E8F0`, ink `#0F1115`. Video badges use emerald `#047857` on `#ECFDF5`, darkened just enough for the small label to clear contrast. Geist is both the headline and the body. Controls are 2.5rem, radius 0.75rem, and the page is a single column with the next times on the card.
 
 The keywords in the header — Trusted, Calm, Personal and Fast, Bold, Modern — are the only brief language we kept visible. Everything else was rewritten as something a patient would actually read.

@@ -21,7 +21,7 @@ export function BrandHeader({ brand }: { brand: BrandConfig }) {
                 key={item.id}
                 href={`/${item.id}`}
                 aria-current={current ? "page" : undefined}
-                className="rounded-full px-3 py-1.5 text-sm font-medium text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-[current=page]:bg-surface aria-[current=page]:text-ink aria-[current=page]:shadow-[0_1px_2px_rgb(15_17_21/0.08)]"
+                className="rounded-full px-3 py-1.5 text-sm font-medium text-muted hover:text-ink focus-ring aria-[current=page]:bg-surface aria-[current=page]:text-ink aria-[current=page]:shadow-[0_1px_2px_rgb(15_17_21/0.08)]"
               >
                 {item.shortName}
               </Link>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type Ref } from "react";
 import type { BrandConfig } from "@/brand";
 import type { Doctor, Location, Slot, Specialty } from "@/data/api";
 import { releaseSlot } from "@/components/booking/actions";
@@ -16,6 +16,7 @@ export interface VisitReceipt {
 }
 
 export function ConfirmationStep({
+  headingRef,
   brand,
   specialty,
   doctor,
@@ -27,6 +28,7 @@ export function ConfirmationStep({
   onCancelled,
   onBookAgain,
 }: {
+  headingRef: Ref<HTMLHeadingElement>;
   brand: BrandConfig;
   specialty: Specialty;
   doctor: Doctor;
@@ -62,7 +64,11 @@ export function ConfirmationStep({
     return (
       <section className="grid min-w-0 gap-[var(--brand-gap)]">
         <div className="min-w-0 rounded-card border border-line bg-surface p-[var(--brand-card-pad)] shadow-[var(--brand-shadow)]">
-          <h1 className="font-display text-[length:var(--brand-title)] leading-[1.15] text-ink">
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
+            className="font-display text-[length:var(--brand-title)] leading-[1.15] text-ink focus-ring"
+          >
             This visit is cancelled
           </h1>
           <p className="mt-3 break-words text-ink">
@@ -72,7 +78,7 @@ export function ConfirmationStep({
           <button
             type="button"
             onClick={onBookAgain}
-            className="mt-5 inline-flex min-h-[var(--brand-control)] items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-5 inline-flex min-h-[var(--brand-control)] items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-ring"
           >
             Book again
           </button>
@@ -85,7 +91,11 @@ export function ConfirmationStep({
     <section className="grid min-w-0 gap-[var(--brand-gap)]">
       <div className="min-w-0 rounded-card border border-line bg-surface p-[var(--brand-card-pad)] shadow-[var(--brand-shadow)]">
         <p className="text-sm font-medium text-muted">Reference {receipt.id}</p>
-        <h1 className="mt-2 font-display text-[length:var(--brand-title)] leading-[1.15] text-ink">
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className="mt-2 font-display text-[length:var(--brand-title)] leading-[1.15] text-ink focus-ring"
+        >
           {brand.copy.bookedTitle}
         </h1>
         <p className="mt-3 text-muted">{brand.copy.bookedBody}</p>
@@ -99,10 +109,17 @@ export function ConfirmationStep({
         ) : null}
       </div>
 
-      <section className="min-w-0 rounded-card border border-line bg-surface p-[var(--brand-card-pad)]">
-        <h2 className="font-display text-2xl text-ink">{brand.copy.prepHeading}</h2>
+      <section
+        aria-labelledby="prep-heading"
+        className="min-w-0 rounded-card border border-line bg-surface p-[var(--brand-card-pad)]"
+      >
+        <h2 id="prep-heading" className="font-display text-2xl text-ink">
+          {brand.copy.prepHeading}
+        </h2>
         {specialty.preparation.length === 0 ? (
-          <p className="mt-3 text-ink">Nothing to prepare for this visit.</p>
+          <p className="mt-3 text-ink" role="status">
+            Nothing to prepare for this visit.
+          </p>
         ) : (
           <>
             <p className="mt-2 text-sm text-muted" aria-live="polite">
@@ -124,7 +141,7 @@ export function ConfirmationStep({
                           current.includes(item) ? current.filter((entry) => entry !== item) : [...current, item],
                         )
                       }
-                      className="mt-1 size-5 shrink-0 accent-accent"
+                      className="mt-1 size-5 shrink-0 accent-accent focus-ring"
                     />
                     <span className={`min-w-0 break-words ${on ? "text-muted line-through" : "text-ink"}`}>{item}</span>
                   </label>
@@ -142,7 +159,7 @@ export function ConfirmationStep({
           type="button"
           disabled={pending != null}
           onClick={() => void release("reschedule")}
-          className="inline-flex min-h-[var(--brand-control)] items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-[var(--brand-control)] items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-ring disabled:cursor-not-allowed disabled:opacity-50"
         >
           {pending === "reschedule" ? "Releasing this time…" : "Reschedule"}
         </button>
@@ -150,7 +167,7 @@ export function ConfirmationStep({
           type="button"
           disabled={pending != null}
           onClick={() => void release("cancel")}
-          className="inline-flex min-h-[var(--brand-control)] items-center rounded-full border border-line bg-surface px-5 font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-[var(--brand-control)] items-center rounded-full border border-line bg-surface px-5 font-medium text-ink focus-ring disabled:cursor-not-allowed disabled:opacity-50"
         >
           {pending === "cancel" ? "Releasing this time…" : "Cancel this visit"}
         </button>
