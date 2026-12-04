@@ -1,34 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chiri Care booking
 
-## Getting Started
+One booking flow for two clinics. Maple Family Clinic is a slow, guided visit for families. Pulse is a short phone flow for people who already know what they want. Same steps, different voice, type, and layout.
 
-First, run the development server:
+Open [http://localhost:3000](http://localhost:3000). `/` goes to Maple. Pulse is at `/pulse`.
+
+## Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run build` compiles the production app. `npm run lint` checks the source.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The clinic data and the fake network live in `src/data/`. Nothing is persisted. Restarting the dev server clears every booking.
 
-## Learn More
+## What a patient can do
 
-To learn more about Next.js, take a look at the following resources:
+Start from a body area and a symptom, or jump straight to a specialty. Emergency symptoms stop the booking and offer a call to 112. A symptom with no department here, such as toothache, ends honestly instead of inventing a clinician.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Booking for someone else takes an optional age. That age only hides clinicians who do not see it. Doctors who are not taking new patients stay on the list, marked as closed. Empty calendars stay visible too.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+After a time is held, the confirmation is a checklist of that specialty’s preparation notes, plus how to reach the building: step-free access, parking, and public transport, including when a clinic has none of those. Reschedule and cancel put the time back.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Why the two clinics differ, and what we deliberately did not build, is in [DIRECTION.md](DIRECTION.md).
