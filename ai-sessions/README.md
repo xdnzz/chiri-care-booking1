@@ -11,3 +11,8 @@ These are the places a first pass was wrong and we changed it.
 **Body areas use Apple emoji.** Abstract icons and system emoji fonts looked muddy off Apple devices. Each area is an Apple emoji image. The image is hidden from assistive tech; the button’s text is the name.
 
 **Keyboard and names follow WCAG.** Focus rings show for keyboard use, not for clicks. Arrow keys move the start options, and only the selected one stays in the tab order. The other patient’s name is `autocomplete="off"` so it is not treated as the current user. `npx playwright test` runs axe on both clinics.
+
+Full chat logs:
+
+- [cursor-session.md](cursor-session.md)
+- [gemini-session.md](gemini-session.md)
