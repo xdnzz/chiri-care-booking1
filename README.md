@@ -1,48 +1,58 @@
 # Chiri Care booking
 
-One booking flow for two clinics. Maple Family Clinic is a slow, guided visit for families. Pulse is a short phone flow for people who already know what they want. Same steps, different voice, type, and layout.
+This is an appointment booking app for two clinics that share one flow. Maple Family Clinic is a slower, guided visit for families. Pulse is a short booking for someone on their phone who already knows what they need. The steps are the same. The voice, the type, and the layout change with the clinic.
 
-Open [http://localhost:3000](http://localhost:3000). `/` goes to Maple. Pulse is at `/pulse`.
-
-## Run
+## Run and test
 
 ```bash
 npm install
 npm run dev
 ```
 
-`npm run build` compiles the production app. `npm run lint` checks the source. `npx playwright test` checks Maple and Pulse for keyboard focus and axe violations.
+Open [http://localhost:3000](http://localhost:3000). That address redirects to Maple. Pulse is at [/pulse](http://localhost:3000/pulse).
 
-The clinic data and the fake network live in `src/data/`. Nothing is persisted. Restarting the dev server clears every booking.
+`npm run build` compiles the production app. `npm run lint` checks the source. `npx playwright test` opens both clinics and checks keyboard focus and axe violations.
+
+The clinic data and the fake network live in `src/data/`. Nothing is saved. Restarting the dev server clears every booking.
+
+## Two clinics, one system
+
+Maple and Pulse share one booking app. A brand is a config entry plus CSS tokens for color, type, radius, spacing, and a layout flag.
+
+Maple uses `guided-summary`. On a wide screen, a "Your visit" summary stays beside the steps, and the patient picks a clinician before the full calendar. Headlines are Fraunces. Body text is Plus Jakarta Sans. The targets are large.
+
+Pulse uses `inline-slots`. The page is one narrow column, and the next open times sit on each doctor card. Geist is used for headlines and body text.
+
+A third clinic would be a new voice in `src/data/brands.json`, a matching block in `src/brand/config.ts`, and a `[data-brand]` token set in `src/app/globals.css`. The components would stay as they are.
 
 ## What a patient can do
 
-Start from a body area and a symptom, or jump straight to a specialty. Emergency symptoms stop the booking and offer a call to 112. A symptom with no department here, such as toothache, ends honestly instead of inventing a clinician.
+A patient can start from a body area and a symptom, or jump straight to a specialty. An emergency symptom stops the booking and offers a call to 112. A symptom with no department here, such as toothache, ends with a plain explanation and no invented clinician.
 
-Booking for someone else takes an optional age. That age only hides clinicians who do not see it. Doctors who are not taking new patients stay on the list, marked as closed. Empty calendars stay visible too.
+Booking for someone else takes an optional name and age. The age only hides clinicians who do not see that age. Doctors who are not taking new patients stay on the list, marked as closed. Doctors with no open times stay visible too.
 
-The signature moment is the confirmation, not a receipt. It turns that specialty’s preparation notes into a checklist, and it states step-free access, parking, and public transport, including when a clinic has none of those. Reschedule and cancel put the time back.
+If the chosen time has just been taken, or the connection drops, the names stay on the form. The patient tries again, or takes the next open time.
 
-## Decisions
+## The confirmation
 
-- Both clinics share one page. Voice, type, and layout come from brand config and CSS tokens.
-- The audience notes in `brands.json` stay off the screen. Headings are written for patients.
-- An optional age filters clinicians. It is not sent with the booking.
-- A taken time, or a dropped connection, keeps the names and asks the patient to continue.
-- Doctors who are closed to new patients, and doctors with no open times, stay on the list.
+The confirmation is the signature moment. A receipt would only repeat the time the patient already chose. This screen is where the visit becomes something they can prepare for. The specialty's preparation notes turn into a checklist they can tick off. The clinic card says whether there is step-free access, parking, and public transport, and it says so when any of those are missing. Reschedule and cancel release the time back into the schedule.
 
-## Left out
+## Decisions and trade-offs
 
-Bookings are not saved. They live in memory and disappear when the server restarts. There are no accounts, payments, or reminders.
+Both clinics stay on one page, so the names are not lost between routes. Differences live in config and tokens, which keeps a second set of screens from creeping in.
 
-The mock API does not enforce age, new-patient status, or emergencies. The interface does.
+The audience notes in `brands.json` stay off the screen. Those lines are for us. The headings are written the way each clinic would talk to a patient.
 
-## Later
+Age filters the list and is not sent with the booking. The mock API leaves age, closed panels, and emergencies to the interface. Someone calling `bookAppointment` directly could skip those rules. That was acceptable here, because this front end sits on a fake API.
 
-Persist a booking past a restart. A third clinic, when there is one, should be a config entry and a token block, not a new screen.
+Bookings live in memory. A restart wipes them. There are no accounts, payments, or reminders. Checklist ticks disappear on refresh too.
+
+## With more time
+
+We would save a booking past a restart. A third clinic would wait until there was a real client to design for, and it would still be config and tokens.
 
 ## Time
 
-About 10 hours on 4 December 2026, from the first commit at 02:07 through this submission pass.
+About 6 hours.
 
-Why the two clinics differ is in [DIRECTION.md](DIRECTION.md). Where the drafts were overridden is in [ai-sessions/](ai-sessions/).
+The longer notes on product and engineering choices are in [DIRECTION.md](DIRECTION.md). The places a first draft was changed are in [ai-sessions/](ai-sessions/).
