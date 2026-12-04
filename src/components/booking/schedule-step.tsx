@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition, type FormEvent, type KeyboardEvent } from "react";
 import { ArrowLeft } from "lucide-react";
+import type { BrandConfig } from "@/brand";
 import type { Doctor, Location, Slot, Specialty, Symptom } from "@/data/api";
 import { loadSlots, reserveSlot } from "@/components/booking/actions";
 import {
@@ -25,6 +26,7 @@ const choiceClass =
   "min-h-[var(--brand-control)] w-full min-w-0 rounded-card border px-4 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export function ScheduleStep({
+  brand,
   specialty,
   symptom,
   bookable,
@@ -39,10 +41,12 @@ export function ScheduleStep({
   note,
   onBack,
   onDoctor,
+  onPick,
   onSlot,
   onPatient,
   onBooked,
 }: {
+  brand: BrandConfig;
   specialty: Specialty;
   symptom: Symptom | null;
   bookable: Doctor[];
@@ -57,6 +61,7 @@ export function ScheduleStep({
   note: string | null;
   onBack: () => void;
   onDoctor: (id: string) => void;
+  onPick: (id: string, slot: Slot) => void;
   onSlot: (slot: Slot | null) => void;
   onPatient: (patient: PatientDraft) => void;
   onBooked: (receipt: { id: string; slotId: string; start: string; mode: Slot["mode"]; doctorId: string }) => void;
@@ -67,6 +72,7 @@ export function ScheduleStep({
     maximumFractionDigits: 0,
   });
   const chosen = bookable.find((doctor) => doctor.id === doctorId) ?? null;
+  const inline = brand.layout === "inline-slots";
 
   return (
     <div className="grid min-w-0 gap-[var(--brand-gap)]">
@@ -80,10 +86,11 @@ export function ScheduleStep({
           Back
         </button>
         <h1 className="mt-3 max-w-xl font-display text-[length:var(--brand-title)] leading-[1.15] text-ink">
-          Who should you see, and when?
+          {brand.copy.scheduleTitle}
         </h1>
         <p className="mt-3 max-w-xl text-muted">
-          {symptom ? symptom.label : specialty.name}. Pick a clinician, then an open time.
+          {symptom ? `${symptom.label}. ` : `${specialty.name}. `}
+          {brand.copy.scheduleBody}
         </p>
         {note ? (
           <p role="status" className="mt-4 max-w-xl break-words rounded-card border border-line bg-surface px-4 py-3 text-ink">
@@ -93,7 +100,7 @@ export function ScheduleStep({
       </div>
 
       <section className="grid min-w-0 gap-3">
-        <h2 className="font-display text-2xl text-ink">Clinicians</h2>
+        <h2 className="font-display text-2xl text-ink">{brand.copy.cliniciansHeading}</h2>
         {bookable.length === 0 && closed.length === 0 ? (
           <p role="status" className="text-ink">
             {age == null
@@ -110,17 +117,20 @@ export function ScheduleStep({
         ) : null}
         <div className="grid min-w-0 gap-2">
           {bookable.map((doctor) =>
-            chosen?.id === doctor.id ? (
+            inline || chosen?.id === doctor.id ? (
               <SelectedDoctor
                 key={doctor.id}
                 doctor={doctor}
                 specialty={specialty}
                 locations={locations}
                 money={money}
-                slotId={slotId}
+                slotId={doctor.id === chosen?.id ? slotId : null}
                 patient={patient}
                 forSomeoneElse={forSomeoneElse}
+                presentation={inline ? "pills" : "calendar"}
+                active={!inline || doctor.id === chosen?.id}
                 onSlot={onSlot}
+                onPick={(slot) => onPick(doctor.id, slot)}
                 onPatient={onPatient}
                 onBooked={onBooked}
               />
@@ -209,18 +219,20 @@ function DoctorFacts({
 
   return (
     <span className="block min-w-0">
-      <span className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3">
-        <span className="min-w-0 break-words font-medium">{clinicianName(doctor)}</span>
-        <span className="text-sm">{money.format(doctor.fee)}</span>
+      <span className="block min-w-0 break-words font-medium leading-snug">{clinicianName(doctor)}</span>
+      <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span className="text-sm tabular-nums">{money.format(doctor.fee)}</span>
+        {video ? (
+          <span className="inline-flex rounded-full bg-chip px-2.5 py-1 text-xs font-medium text-on-chip">
+            Video
+          </span>
+        ) : null}
       </span>
-      {meta.length > 0 ? <span className="mt-1 block break-words text-sm text-muted">{meta.join(" · ")}</span> : null}
-      {speaks ? <span className="mt-1 block break-words text-sm text-muted">{speaks}</span> : null}
-      {bio ? <span className="mt-2 block break-words text-sm text-ink">{bio}</span> : null}
-      {video ? (
-        <span className="mt-2 inline-flex rounded-full bg-chip px-2.5 py-0.5 text-xs font-medium text-on-chip">
-          Video
-        </span>
+      {meta.length > 0 ? (
+        <span className="mt-2 block break-words text-sm leading-snug text-muted">{meta.join(" · ")}</span>
       ) : null}
+      {speaks ? <span className="mt-1 block break-words text-sm leading-snug text-muted">{speaks}</span> : null}
+      {bio ? <span className="mt-2 block break-words text-sm leading-snug text-ink">{bio}</span> : null}
     </span>
   );
 }
@@ -233,7 +245,10 @@ function SelectedDoctor({
   slotId,
   patient,
   forSomeoneElse,
+  presentation,
+  active,
   onSlot,
+  onPick,
   onPatient,
   onBooked,
 }: {
@@ -244,18 +259,33 @@ function SelectedDoctor({
   slotId: string | null;
   patient: PatientDraft;
   forSomeoneElse: boolean;
+  presentation: "calendar" | "pills";
+  active: boolean;
   onSlot: (slot: Slot | null) => void;
+  onPick: (slot: Slot) => void;
   onPatient: (patient: PatientDraft) => void;
   onBooked: (receipt: { id: string; slotId: string; start: string; mode: Slot["mode"]; doctorId: string }) => void;
 }) {
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [moreTimes, setMoreTimes] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const buttons = useRef(new Map<string, HTMLButtonElement>());
   const focusSlotId = useRef<string | null>(null);
+  const previewLimit = 3;
+  const selectedBeyondPreview =
+    presentation === "pills" &&
+    slots != null &&
+    slotId != null &&
+    slots.some((slot) => slot.id === slotId) &&
+    !slots.slice(0, previewLimit).some((slot) => slot.id === slotId);
+  const visible =
+    presentation === "calendar" || moreTimes || selectedBeyondPreview
+      ? (slots ?? [])
+      : (slots ?? []).slice(0, previewLimit);
 
   useEffect(() => {
     let cancelled = false;
@@ -281,19 +311,20 @@ function SelectedDoctor({
     if (!node) return;
     node.focus();
     focusSlotId.current = null;
-  }, [slots, slotId]);
+  }, [slots, slotId, moreTimes, visible.length]);
 
   function chooseSlot(slot: Slot) {
     setNotice(null);
     setFormError(null);
-    onSlot(slot);
+    if (presentation === "pills") onPick(slot);
+    else onSlot(slot);
   }
 
   function moveSlot(direction: 1 | -1) {
-    if (!slots || slots.length === 0) return;
-    const index = slots.findIndex((slot) => slot.id === slotId);
-    const nextIndex = index === -1 ? (direction === 1 ? 0 : slots.length - 1) : index + direction;
-    const next = slots[nextIndex];
+    if (visible.length === 0) return;
+    const index = visible.findIndex((slot) => slot.id === slotId);
+    const nextIndex = index === -1 ? (direction === 1 ? 0 : visible.length - 1) : index + direction;
+    const next = visible[nextIndex];
     if (!next) return;
     chooseSlot(next);
     buttons.current.get(next.id)?.focus();
@@ -369,13 +400,24 @@ function SelectedDoctor({
     });
   }
 
-  const groups = groupSlots(slots ?? []);
+  const groups = groupSlots(visible);
+  const showForm = active && slots != null && (slots.length > 0 || notice != null);
 
   return (
-    <article className="min-w-0 rounded-card border border-accent bg-surface p-[var(--brand-card-pad)] text-ink">
+    <article
+      className={`min-w-0 rounded-card border bg-surface p-[var(--brand-card-pad)] text-ink ${active ? "border-accent" : "border-line"}`}
+    >
       <DoctorFacts doctor={doctor} specialty={specialty} locations={locations} money={money} />
       <div className="mt-4 grid min-w-0 gap-3 border-t border-line pt-4">
-        <h3 className="font-display text-xl text-ink">Open times</h3>
+        {slots && slots.length > 0 ? (
+          presentation === "pills" ? (
+            <p className="text-sm font-medium text-ink">
+              {visible.length < slots.length ? "Next open" : "Open times"}
+            </p>
+          ) : (
+            <h3 className="font-display text-xl text-ink">Open times</h3>
+          )
+        ) : null}
         <p className="sr-only">Use the left and right arrow keys to move between times.</p>
         {slots == null && !loadError ? (
           <p role="status" className="text-sm text-muted">
@@ -403,7 +445,49 @@ function SelectedDoctor({
             {clinicianName(doctor)} has no open times right now.
           </p>
         ) : null}
-        {slots && slots.length > 0 ? (
+        {presentation === "pills" && slots && slots.length > 0 ? (
+          <div className="grid min-w-0 gap-2">
+            <div role="radiogroup" aria-label="Next open times" className="flex min-w-0 flex-wrap gap-2">
+              {visible.map((slot) => {
+                const when = slotWhen(slot.start);
+                const selected = slot.id === slotId;
+                return (
+                  <button
+                    key={slot.id}
+                    ref={(node) => {
+                      if (node) buttons.current.set(slot.id, node);
+                      else buttons.current.delete(slot.id);
+                    }}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    tabIndex={selected || (!slotId && slot.id === visible[0]?.id) ? 0 : -1}
+                    onClick={() => chooseSlot(slot)}
+                    onKeyDown={onSlotKeyDown}
+                    className={`inline-flex max-w-full min-h-10 items-center gap-2 whitespace-nowrap rounded-full border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selected ? "border-accent bg-accent text-on-accent" : "border-line bg-canvas text-ink hover:bg-surface"}`}
+                  >
+                    <span className="font-medium">
+                      {when.day} · {when.time}
+                    </span>
+                    <span className={selected ? "text-current" : "text-muted"}>
+                      {slot.mode === "video" ? "Video" : "In person"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            {slots.length > previewLimit && !selectedBeyondPreview ? (
+              <button
+                type="button"
+                onClick={() => setMoreTimes((current) => !current)}
+                className="w-fit text-sm font-medium text-ink underline decoration-line underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {moreTimes ? "Fewer times" : "More times"}
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+        {presentation === "calendar" && slots && slots.length > 0 ? (
           <div role="radiogroup" aria-label="Open times" className="grid min-w-0 gap-4">
             {groups.map((group) => (
               <div key={group.day} className="grid min-w-0 gap-2">
@@ -422,7 +506,7 @@ function SelectedDoctor({
                         type="button"
                         role="radio"
                         aria-checked={selected}
-                        tabIndex={selected || (!slotId && slot.id === slots[0]?.id) ? 0 : -1}
+                        tabIndex={selected || (!slotId && slot.id === visible[0]?.id) ? 0 : -1}
                         onClick={() => chooseSlot(slot)}
                         onKeyDown={onSlotKeyDown}
                         className={`min-h-[var(--brand-control)] min-w-0 rounded-card border px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selected ? "border-accent bg-accent text-on-accent" : "border-line bg-canvas text-ink hover:bg-surface"}`}
@@ -444,7 +528,7 @@ function SelectedDoctor({
             {notice}
           </p>
         ) : null}
-        {slots && (slots.length > 0 || notice) ? (
+        {showForm ? (
           <form onSubmit={onSubmit} className="grid min-w-0 gap-3">
             <div className="grid min-w-0 gap-3 sm:grid-cols-2">
               <Field

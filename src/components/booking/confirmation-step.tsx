@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { BrandConfig } from "@/brand";
 import type { Doctor, Location, Slot, Specialty } from "@/data/api";
 import { releaseSlot } from "@/components/booking/actions";
 import { clinicianName, slotWhen } from "@/components/booking/matching";
@@ -15,6 +16,7 @@ export interface VisitReceipt {
 }
 
 export function ConfirmationStep({
+  brand,
   specialty,
   doctor,
   location,
@@ -25,6 +27,7 @@ export function ConfirmationStep({
   onCancelled,
   onBookAgain,
 }: {
+  brand: BrandConfig;
   specialty: Specialty;
   doctor: Doctor;
   location: Location | null;
@@ -82,7 +85,10 @@ export function ConfirmationStep({
     <section className="grid min-w-0 gap-[var(--brand-gap)]">
       <div className="min-w-0 rounded-card border border-line bg-surface p-[var(--brand-card-pad)] shadow-[var(--brand-shadow)]">
         <p className="text-sm font-medium text-muted">Reference {receipt.id}</p>
-        <h1 className="mt-2 font-display text-[length:var(--brand-title)] leading-[1.15] text-ink">You are booked</h1>
+        <h1 className="mt-2 font-display text-[length:var(--brand-title)] leading-[1.15] text-ink">
+          {brand.copy.bookedTitle}
+        </h1>
+        <p className="mt-3 text-muted">{brand.copy.bookedBody}</p>
         <p className="mt-3 break-words text-ink">
           {when.day} at {when.time}
           {receipt.mode === "video" ? ", by video" : ", in person"} with {clinicianName(doctor)}
@@ -94,7 +100,7 @@ export function ConfirmationStep({
       </div>
 
       <section className="min-w-0 rounded-card border border-line bg-surface p-[var(--brand-card-pad)]">
-        <h2 className="font-display text-2xl text-ink">Before this visit</h2>
+        <h2 className="font-display text-2xl text-ink">{brand.copy.prepHeading}</h2>
         {specialty.preparation.length === 0 ? (
           <p className="mt-3 text-ink">Nothing to prepare for this visit.</p>
         ) : (
@@ -129,7 +135,7 @@ export function ConfirmationStep({
         )}
       </section>
 
-      <ClinicAccess location={location} video={receipt.mode === "video"} />
+      <ClinicAccess heading={brand.copy.accessHeading} location={location} video={receipt.mode === "video"} />
 
       <div className="flex flex-wrap gap-3">
         <button
@@ -158,7 +164,15 @@ export function ConfirmationStep({
   );
 }
 
-function ClinicAccess({ location, video }: { location: Location | null; video: boolean }) {
+function ClinicAccess({
+  heading,
+  location,
+  video,
+}: {
+  heading: string;
+  location: Location | null;
+  video: boolean;
+}) {
   if (!location) {
     return <p className="text-ink">This clinician has no clinic details on file.</p>;
   }
@@ -172,7 +186,7 @@ function ClinicAccess({ location, video }: { location: Location | null; video: b
   ];
   return (
     <section className="min-w-0 rounded-card border border-line bg-surface p-[var(--brand-card-pad)]">
-      <h2 className="font-display text-2xl text-ink">Getting there</h2>
+      <h2 className="font-display text-2xl text-ink">{heading}</h2>
       {video ? (
         <p className="mt-2 text-sm text-muted">
           This visit is by video. The notes below describe the clinic where this clinician is based.

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Phone } from "lucide-react";
-import type { BrandConfig } from "@/brand";
+import type { BrandConfig, BrandCopy } from "@/brand";
 import type { BodyArea, Doctor, Location, Slot, Specialty, Symptom } from "@/data/api";
 import {
   ageRangeLabel,
@@ -139,6 +139,7 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
       : stage === "schedule" && canSchedule && ageState.error == null
         ? "schedule"
         : "triage";
+  const guided = brand.layout === "guided-summary";
 
   function openSchedule() {
     if (!canSchedule || ageState.error) return;
@@ -152,10 +153,17 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
   }
 
   return (
-    <div className="mx-auto grid w-full min-w-0 max-w-6xl gap-[var(--brand-gap)] px-5 py-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+    <div
+      className={
+        guided
+          ? "mx-auto grid w-full min-w-0 max-w-6xl gap-[var(--brand-gap)] px-4 py-8 sm:px-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start"
+          : "mx-auto grid w-full min-w-0 max-w-xl gap-[var(--brand-gap)] px-4 py-6 sm:px-5"
+      }
+    >
       <div className="grid min-w-0 gap-[var(--brand-gap)]">
         {activeStage === "schedule" && specialty ? (
           <ScheduleStep
+            brand={brand}
             specialty={specialty}
             symptom={symptom}
             bookable={bookable}
@@ -173,6 +181,10 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
               setDoctorId(id);
               setSlot(null);
             }}
+            onPick={(id, next) => {
+              setDoctorId(id);
+              setSlot(next);
+            }}
             onSlot={setSlot}
             onPatient={setPatient}
             onBooked={(next) => {
@@ -185,6 +197,7 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
           />
         ) : activeStage === "booked" && receipt && summaryDoctor && specialty ? (
           <ConfirmationStep
+            brand={brand}
             specialty={specialty}
             doctor={summaryDoctor}
             location={catalog.locations.find((item) => item.id === summaryDoctor.locationId) ?? null}
@@ -211,9 +224,9 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
         <>
         <section>
           <h1 className="max-w-xl font-display text-[length:var(--brand-title)] leading-[1.15] text-ink">
-            What do you need help with?
+            {brand.copy.introTitle}
           </h1>
-          <p className="mt-3 max-w-xl text-muted">{brand.who}</p>
+          <p className="mt-3 max-w-xl text-muted">{brand.copy.introBody}</p>
         </section>
 
         <div
@@ -223,19 +236,21 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
         >
           <PathOption
             checked={path === "symptom"}
-            title="Where it hurts"
-            detail="Pick a body area, then the symptom."
+            title={brand.copy.symptomStartTitle}
+            detail={brand.copy.symptomStartDetail}
             onSelect={() => choosePath("symptom")}
           />
           <PathOption
             checked={path === "specialty"}
-            title="Choose a specialty"
-            detail="Skip ahead if you already know the department."
+            title={brand.copy.specialtyStartTitle}
+            detail={brand.copy.specialtyStartDetail}
             onSelect={() => choosePath("specialty")}
           />
         </div>
 
         <SomeoneElse
+          title={brand.copy.someoneElseTitle}
+          detail={brand.copy.someoneElseDetail}
           on={forSomeoneElse}
           ageValue={ageValue}
           error={ageState.error}
@@ -249,6 +264,7 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
 
         {path === "symptom" ? (
           <SymptomPath
+            copy={brand.copy}
             catalog={catalog}
             area={area}
             symptoms={areaSymptoms}
@@ -261,14 +277,16 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
           />
         ) : (
           <SpecialtyPath
+            heading={brand.copy.specialtyHeading}
             catalog={catalog}
             specialty={specialty}
             onSpecialty={chooseSpecialty}
           />
         )}
 
-        {specialty && symptom?.urgency !== "emergency" && staffedIds([specialty.id], catalog.doctors).length > 0 ? (
+        {guided && specialty && symptom?.urgency !== "emergency" && staffedIds([specialty.id], catalog.doctors).length > 0 ? (
           <DoctorList
+            heading={brand.copy.cliniciansHeading}
             specialty={specialty}
             bookable={bookable}
             closed={closed}
@@ -289,15 +307,17 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
             onClick={openSchedule}
             className="inline-flex min-h-[var(--brand-control)] w-fit items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {chosen ? "Choose a time" : "See clinicians and times"}
+            {chosen ? brand.copy.chooseTime : brand.copy.seeClinicians}
           </button>
         ) : null}
         </>
         )}
       </div>
 
+      {guided ? (
       <VisitSummary
-        brand={brand}
+        title={brand.copy.summaryTitle}
+        body={brand.copy.summaryBody}
         symptom={symptom}
         specialty={specialty}
         doctor={summaryDoctor}
@@ -307,6 +327,7 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
         patient={patient}
         timeLabel={timeLabel}
       />
+      ) : null}
     </div>
   );
 }
@@ -337,12 +358,16 @@ function PathOption({
 }
 
 function SomeoneElse({
+  title,
+  detail,
   on,
   ageValue,
   error,
   onToggle,
   onAgeChange,
 }: {
+  title: string;
+  detail: string;
   on: boolean;
   ageValue: string;
   error: string | null;
@@ -359,10 +384,8 @@ function SomeoneElse({
         className="flex min-h-[var(--brand-control)] w-full items-center justify-between gap-4 text-left"
       >
         <span>
-          <span className="block font-medium text-ink">Booking for someone else</span>
-          <span className="mt-1 block text-sm text-muted">
-            Add their age if you know it. Only clinicians who see that age will be shown.
-          </span>
+          <span className="block font-medium text-ink">{title}</span>
+          <span className="mt-1 block text-sm text-muted">{detail}</span>
         </span>
         <span
           className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full ${on ? "bg-accent" : "bg-line"}`}
@@ -398,6 +421,7 @@ function SomeoneElse({
 }
 
 function SymptomPath({
+  copy,
   catalog,
   area,
   symptoms,
@@ -408,6 +432,7 @@ function SymptomPath({
   onSpecialty,
   onBrowseSpecialties,
 }: {
+  copy: BrandCopy;
   catalog: TriageCatalog;
   area: BodyArea | null;
   symptoms: Symptom[];
@@ -425,7 +450,7 @@ function SymptomPath({
 
   return (
     <section className="grid gap-3">
-      <h2 className="font-display text-2xl text-ink">Body area</h2>
+      <h2 className="font-display text-2xl text-ink">{copy.areaHeading}</h2>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {catalog.bodyAreas.map((item) => (
           <button
@@ -441,7 +466,7 @@ function SymptomPath({
       </div>
       {area ? (
         <>
-          <h2 className="font-display text-2xl text-ink">Symptom</h2>
+          <h2 className="font-display text-2xl text-ink">{copy.symptomHeading}</h2>
           {symptoms.length === 0 ? (
             <p className="text-muted">Nothing is listed for {area.name}.</p>
           ) : (
@@ -477,7 +502,7 @@ function SymptomPath({
           )}
         </>
       ) : (
-        <p className="text-muted">Choose the part of the body that hurts.</p>
+        <p className="text-muted">{copy.areaHint}</p>
       )}
       {symptom?.urgency === "emergency" ? <EmergencyAlert advice={symptom.emergencyAdvice} /> : null}
       {symptom && symptom.urgency !== "emergency" && symptom.specialtyIds.length === 0 ? (
@@ -498,7 +523,7 @@ function SymptomPath({
       ) : null}
       {symptom && symptom.urgency !== "emergency" && openIds.length > 1 ? (
         <div className="grid gap-2">
-          <h2 className="font-display text-2xl text-ink">Department</h2>
+          <h2 className="font-display text-2xl text-ink">{copy.departmentHeading}</h2>
           {openIds.map((id) => {
             const item = catalog.specialties.find((entry) => entry.id === id);
             if (!item) return null;
@@ -543,17 +568,19 @@ function SymptomPath({
 }
 
 function SpecialtyPath({
+  heading,
   catalog,
   specialty,
   onSpecialty,
 }: {
+  heading: string;
   catalog: TriageCatalog;
   specialty: Specialty | null;
   onSpecialty: (id: string) => void;
 }) {
   return (
     <section className="grid gap-3">
-      <h2 className="font-display text-2xl text-ink">Specialty</h2>
+      <h2 className="font-display text-2xl text-ink">{heading}</h2>
       <div className="grid gap-2">
         {catalog.specialties.map((item) => {
           const open = staffedIds([item.id], catalog.doctors).length > 0;
@@ -629,6 +656,7 @@ function DeadEnd({
 }
 
 function DoctorList({
+  heading,
   specialty,
   bookable,
   closed,
@@ -638,6 +666,7 @@ function DoctorList({
   money,
   onChoose,
 }: {
+  heading: string;
   specialty: Specialty;
   bookable: Doctor[];
   closed: Doctor[];
@@ -649,7 +678,7 @@ function DoctorList({
 }) {
   return (
     <section className="grid gap-3">
-      <h2 className="font-display text-2xl text-ink">Clinicians</h2>
+      <h2 className="font-display text-2xl text-ink">{heading}</h2>
       {specialty.videoEligible ? (
         <p className="text-sm text-muted">A video visit is possible with clinicians marked Video.</p>
       ) : (
@@ -717,18 +746,18 @@ function DoctorCard({
   const video = doctor.offersVideo && specialty.videoEligible;
   const body = (
     <>
-      <span className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3">
-        <span className="min-w-0 break-words font-medium">{clinicianName(doctor)}</span>
-        <span className="text-sm">{money.format(doctor.fee)}</span>
+      <span className="block min-w-0 break-words font-medium leading-snug">{clinicianName(doctor)}</span>
+      <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span className="text-sm tabular-nums">{money.format(doctor.fee)}</span>
+        {video ? (
+          <span className="inline-flex rounded-full bg-chip px-2.5 py-1 text-xs font-medium text-on-chip">
+            Video
+          </span>
+        ) : null}
       </span>
-      <span className={`mt-1 block break-words text-sm ${pressed ? "text-current" : "text-muted"}`}>
+      <span className={`mt-2 block break-words text-sm leading-snug ${pressed ? "text-current" : "text-muted"}`}>
         {[place, ageRangeLabel(doctor.patientAges)].filter((part) => Boolean(part)).join(" · ")}
       </span>
-      {video ? (
-        <span className="mt-2 inline-flex rounded-full bg-chip px-2.5 py-0.5 text-xs font-medium text-on-chip">
-          Video
-        </span>
-      ) : null}
       {unavailable ? <span className="mt-2 block text-sm text-muted">Not taking new patients</span> : null}
     </>
   );
@@ -754,7 +783,8 @@ function DoctorCard({
 }
 
 function VisitSummary({
-  brand,
+  title,
+  body,
   symptom,
   specialty,
   doctor,
@@ -764,7 +794,8 @@ function VisitSummary({
   patient,
   timeLabel,
 }: {
-  brand: BrandConfig;
+  title: string;
+  body: string;
   symptom: Symptom | null;
   specialty: Specialty | null;
   doctor: Doctor | null;
@@ -799,8 +830,8 @@ function VisitSummary({
   return (
     <aside className="lg:sticky lg:top-6">
       <div className="rounded-card border border-line bg-surface p-6 shadow-[var(--brand-shadow)]">
-        <h2 className="font-display text-3xl leading-tight text-ink">Your visit</h2>
-        <p className="mt-2 text-muted">This stays beside you while you choose.</p>
+        <h2 className="font-display text-3xl leading-tight text-ink">{title}</h2>
+        <p className="mt-2 text-muted">{body}</p>
         <dl className="mt-4 divide-y divide-line">
           {rows.map((row) => (
             <div key={row.label} className="flex min-w-0 items-baseline justify-between gap-4 py-3">
@@ -809,7 +840,6 @@ function VisitSummary({
             </div>
           ))}
         </dl>
-        <p className="mt-4 text-sm leading-relaxed text-muted">{brand.patients}</p>
       </div>
     </aside>
   );
