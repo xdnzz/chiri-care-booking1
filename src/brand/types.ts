@@ -25,6 +25,7 @@ export interface BrandCopy {
   accessHeading: string;
   seeClinicians: string;
   chooseTime: string;
+  connectionRetry: string;
 }
 
 export interface BrandTheme {

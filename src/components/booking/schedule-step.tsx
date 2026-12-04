@@ -133,6 +133,7 @@ export function ScheduleStep({
                 slotId={doctor.id === chosen?.id ? slotId : null}
                 patient={patient}
                 forSomeoneElse={forSomeoneElse}
+                connectionRetry={brand.copy.connectionRetry}
                 presentation={inline ? "pills" : "calendar"}
                 active={!inline || doctor.id === chosen?.id}
                 onSlot={onSlot}
@@ -251,6 +252,7 @@ function SelectedDoctor({
   slotId,
   patient,
   forSomeoneElse,
+  connectionRetry,
   presentation,
   active,
   onSlot,
@@ -265,6 +267,7 @@ function SelectedDoctor({
   slotId: string | null;
   patient: PatientDraft;
   forSomeoneElse: boolean;
+  connectionRetry: string;
   presentation: "calendar" | "pills";
   active: boolean;
   onSlot: (slot: Slot | null) => void;
@@ -383,6 +386,10 @@ function SelectedDoctor({
           mode: result.mode,
           doctorId: doctor.id,
         });
+        return;
+      }
+      if (result.code === "NETWORK") {
+        setFormError(connectionRetry);
         return;
       }
       if (result.code === "SLOT_TAKEN") {

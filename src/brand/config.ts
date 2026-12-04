@@ -40,6 +40,8 @@ export const brands: BrandConfig[] = [
       accessHeading: "Finding the clinic",
       seeClinicians: "See who can help",
       chooseTime: "Choose a time",
+      connectionRetry:
+        "We couldn't complete your booking just now due to a brief connection issue. Your details are still saved — please try again.",
     },
   }),
   withVoice("pulse", {
@@ -70,6 +72,7 @@ export const brands: BrandConfig[] = [
       accessHeading: "Getting there",
       seeClinicians: "See times",
       chooseTime: "Pick a time",
+      connectionRetry: "Connection hiccup — your details are still saved. Tap below to try again.",
     },
   }),
 ];
