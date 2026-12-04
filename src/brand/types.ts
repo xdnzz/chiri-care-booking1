@@ -1,5 +1,7 @@
 export type BrandLayout = "guided-summary" | "inline-slots";
 
+export type BrandTypeface = "serif" | "sans";
+
 export interface BrandCopy {
   introTitle: string;
   introBody: string;
@@ -31,6 +33,7 @@ export interface BrandCopy {
 export interface BrandTheme {
   shortName: string;
   layout: BrandLayout;
+  typeface: BrandTypeface;
   copy: BrandCopy;
 }
 

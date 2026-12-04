@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { brands, getBrand } from "@/brand";
+import { brandTypefaceClass } from "@/brand/fonts";
 import { BrandHeader } from "@/components/brand/brand-header";
 
 export const instant = false;
@@ -16,10 +17,28 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { brand: brandId } = await params;
   const brand = getBrand(brandId);
-  if (!brand) return { title: "Clinic" };
+  if (!brand) {
+    return {
+      title: { absolute: "Clinic not found · Book a visit" },
+      description: "Choose a clinic to book a visit.",
+    };
+  }
+  const title = `${brand.name} · Book a visit`;
+  const description = brand.who;
   return {
-    title: brand.name,
-    description: brand.who,
+    title: { absolute: title },
+    description,
+    openGraph: {
+      title,
+      description,
+      siteName: brand.name,
+      type: "website",
+    },
+    twitter: {
+      card: "summary",
+      title,
+      description,
+    },
   };
 }
 
@@ -35,7 +54,10 @@ export default async function BrandLayout({
   if (!brand) notFound();
 
   return (
-    <div data-brand={brand.id} className="min-h-dvh bg-canvas font-sans text-ink">
+    <div
+      data-brand={brand.id}
+      className={`${brandTypefaceClass(brand.typeface)} min-h-dvh bg-canvas font-sans text-ink`}
+    >
       <BrandHeader brand={brand} />
       <main>{children}</main>
     </div>

@@ -15,7 +15,7 @@ export default async function BrandPage({
   if (!brand) notFound();
 
   return (
-    <Suspense fallback={<TriageFallback />}>
+    <Suspense fallback={<TriageFallback layout={brand.layout} />}>
       <TriagePanel brand={brand} />
     </Suspense>
   );

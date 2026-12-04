@@ -15,6 +15,7 @@ export const brands: BrandConfig[] = [
   withVoice("maple", {
     shortName: "Maple",
     layout: "guided-summary",
+    typeface: "serif",
     copy: {
       introTitle: "What can we help you with?",
       introBody: "Tell us what is going on, in your own time. We will help you find the right person.",
@@ -47,6 +48,7 @@ export const brands: BrandConfig[] = [
   withVoice("pulse", {
     shortName: "Pulse",
     layout: "inline-slots",
+    typeface: "sans",
     copy: {
       introTitle: "What needs a look?",
       introBody: "Start from a symptom, or jump straight to a specialty. A few taps and you are booked.",

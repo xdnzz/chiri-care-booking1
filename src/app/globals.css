@@ -41,6 +41,7 @@
   --brand-gap: 1.5rem;
   --brand-title: clamp(2.4rem, 4vw, 3.5rem);
   --brand-shadow: 0 18px 40px rgb(27 67 50 / 0.08);
+  --brand-raise: 0 1px 2px color-mix(in srgb, var(--brand-ink) 12%, transparent);
   --brand-track: #7d756a;
 }
 
@@ -66,6 +67,7 @@
   --brand-gap: 0.75rem;
   --brand-title: 2rem;
   --brand-shadow: 0 1px 2px rgb(15 17 21 / 0.05);
+  --brand-raise: 0 1px 2px color-mix(in srgb, var(--brand-ink) 12%, transparent);
   --brand-track: #64748b;
 }
 

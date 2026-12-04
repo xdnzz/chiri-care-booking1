@@ -31,5 +31,47 @@ for (const path of ["/maple", "/pulse"]) {
     await expect(head).toHaveAttribute("aria-pressed", "true");
     const clickedOutline = await head.evaluate((el) => getComputedStyle(el).outlineStyle);
     expect(clickedOutline).not.toBe("solid");
+
+    const images = page.locator("button img");
+    await expect(images).toHaveCount(13);
+    for (const image of await images.all()) {
+      await expect(image).toHaveAttribute("alt", "");
+      await expect(image).toHaveAttribute("aria-hidden", "true");
+    }
+
+    const radios = page.getByRole("radio");
+    await radios.first().focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(radios.nth(1)).toBeFocused();
+    await expect(radios.nth(1)).toHaveAttribute("aria-checked", "true");
+    await page.keyboard.press("ArrowLeft");
+    await expect(radios.first()).toBeFocused();
+    await expect(radios.first()).toHaveAttribute("aria-checked", "true");
+
+    const someoneElse = page.getByRole("switch");
+    await someoneElse.focus();
+    await page.keyboard.press("Enter");
+    await expect(someoneElse).toHaveAttribute("aria-checked", "true");
+
+    const patientName = page.getByRole("textbox", { name: "Patient's name" });
+    const patientAge = page.getByRole("textbox", { name: "Patient age" });
+    await page.keyboard.press("Tab");
+    await expect(patientName).toBeFocused();
+    await expect(patientName).toHaveAttribute("autocomplete", "off");
+    const nameRing = await patientName.evaluate((el) => getComputedStyle(el).outlineStyle);
+    expect(nameRing).toBe("solid");
+    await page.keyboard.press("Tab");
+    await expect(patientAge).toBeFocused();
+    const ageRing = await patientAge.evaluate((el) => getComputedStyle(el).outlineStyle);
+    expect(ageRing).toBe("solid");
+
+    await patientAge.pressSequentially("D12a3");
+    await expect(patientAge).toHaveValue("123");
+    await patientAge.fill("999");
+    await expect(page.locator("#patient-age-error")).toContainText("0 to 120");
+    await expect(patientAge).toHaveAttribute("aria-invalid", "true");
+
+    const openResults = await new AxeBuilder({ page }).analyze();
+    expect(openResults.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
   });
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import { Phone } from "lucide-react";
 import type { BrandConfig, BrandCopy } from "@/brand";
 import type { BodyArea, Doctor, Location, Slot, Specialty, Symptom } from "@/data/api";
@@ -16,6 +16,7 @@ import {
   staffedIds,
 } from "@/components/booking/matching";
 import { AreaIcon } from "@/components/booking/area-icon";
+import { bookingFrame } from "@/components/booking/frame";
 import { ConfirmationStep, type VisitReceipt } from "@/components/booking/confirmation-step";
 import { ScheduleStep, type PatientDraft } from "@/components/booking/schedule-step";
 
@@ -163,6 +164,23 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
   const guided = brand.layout === "guided-summary";
   const headingRef = useRef<HTMLHeadingElement>(null);
   const seenStep = useRef<string | null>(null);
+  const symptomPathRef = useRef<HTMLButtonElement>(null);
+  const specialtyPathRef = useRef<HTMLButtonElement>(null);
+
+  function onPathKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    if (
+      event.key !== "ArrowRight" &&
+      event.key !== "ArrowLeft" &&
+      event.key !== "ArrowDown" &&
+      event.key !== "ArrowUp"
+    ) {
+      return;
+    }
+    event.preventDefault();
+    const next: Path = path === "symptom" ? "specialty" : "symptom";
+    choosePath(next);
+    (next === "symptom" ? symptomPathRef : specialtyPathRef).current?.focus();
+  }
 
   useEffect(() => {
     const step = `${activeStage}:${cancelled}`;
@@ -190,13 +208,7 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
   }
 
   return (
-    <div
-      className={
-        guided
-          ? "mx-auto grid w-full min-w-0 max-w-6xl gap-[var(--brand-gap)] px-4 py-8 sm:px-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start"
-          : "mx-auto grid w-full min-w-0 max-w-xl gap-[var(--brand-gap)] px-4 py-6 sm:px-5"
-      }
-    >
+    <div className={bookingFrame(brand.layout)}>
       <div className="grid min-w-0 gap-[var(--brand-gap)]">
         {activeStage === "schedule" && specialty ? (
           <ScheduleStep
@@ -282,12 +294,16 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
             title={brand.copy.symptomStartTitle}
             detail={brand.copy.symptomStartDetail}
             onSelect={() => choosePath("symptom")}
+            onKeyDown={onPathKeyDown}
+            buttonRef={symptomPathRef}
           />
           <PathOption
             checked={path === "specialty"}
             title={brand.copy.specialtyStartTitle}
             detail={brand.copy.specialtyStartDetail}
             onSelect={() => choosePath("specialty")}
+            onKeyDown={onPathKeyDown}
+            buttonRef={specialtyPathRef}
           />
         </div>
 
@@ -379,18 +395,25 @@ function PathOption({
   title,
   detail,
   onSelect,
+  onKeyDown,
+  buttonRef,
 }: {
   checked: boolean;
   title: string;
   detail: string;
   onSelect: () => void;
+  onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
+  buttonRef: Ref<HTMLButtonElement>;
 }) {
   return (
     <button
+      ref={buttonRef}
       type="button"
       role="radio"
       aria-checked={checked}
+      tabIndex={checked ? 0 : -1}
       onClick={onSelect}
+      onKeyDown={onKeyDown}
       className={`${choiceClass} ${checked ? "border-accent bg-accent text-on-accent" : "border-line bg-surface text-ink hover:bg-canvas"}`}
     >
       <span className="block font-medium">{title}</span>
@@ -453,7 +476,7 @@ function SomeoneElse({
             <input
               value={nameValue}
               onChange={(event) => onNameChange(event.target.value)}
-              autoComplete="name"
+              autoComplete="off"
               className="min-h-12 w-full rounded-card border-2 border-[var(--brand-track)] bg-canvas px-4 py-3 text-ink focus-ring"
             />
           </label>
@@ -893,7 +916,7 @@ function VisitSummary({
 
   return (
     <aside className="lg:sticky lg:top-6">
-      <div className="rounded-card border border-line bg-surface p-6 shadow-[var(--brand-shadow)]">
+      <div className="rounded-card border border-line bg-surface p-[var(--brand-card-pad)] shadow-[var(--brand-shadow)]">
         <h2 className="font-display text-3xl leading-tight text-ink">{title}</h2>
         <p className="mt-2 text-muted">{body}</p>
         <dl className="mt-4 divide-y divide-line">
