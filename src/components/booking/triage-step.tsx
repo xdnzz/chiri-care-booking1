@@ -41,6 +41,7 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
   const [doctorId, setDoctorId] = useState<string | null>(null);
   const [forSomeoneElse, setForSomeoneElse] = useState(false);
   const [ageValue, setAgeValue] = useState("");
+  const [patientName, setPatientName] = useState("");
   const [stage, setStage] = useState<"triage" | "schedule" | "booked">("triage");
   const [slot, setSlot] = useState<Slot | null>(null);
   const [patient, setPatient] = useState<PatientDraft>({
@@ -106,7 +107,26 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
   function toggleSomeoneElse() {
     setForSomeoneElse((current) => !current);
     setAgeValue("");
+    setPatientName("");
+    setPatient((current) => ({ ...current, firstName: "", lastName: "" }));
     clearSchedule();
+  }
+
+  function changePatientName(value: string) {
+    setPatientName(value);
+    const parts = value.trim().split(/\s+/).filter((part) => part.length > 0);
+    setPatient((current) => ({
+      ...current,
+      firstName: parts[0] ?? "",
+      lastName: parts.slice(1).join(" "),
+    }));
+  }
+
+  function changePatient(next: PatientDraft) {
+    setPatient(next);
+    setPatientName(
+      [next.firstName.trim(), next.lastName.trim()].filter((part) => part.length > 0).join(" "),
+    );
   }
 
   const matchedAge = ageState.age;
@@ -204,7 +224,7 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
               setSlot(next);
             }}
             onSlot={setSlot}
-            onPatient={setPatient}
+            onPatient={changePatient}
             onBooked={(next) => {
               setReceipt(next);
               setCancelled(false);
@@ -275,11 +295,13 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
           title={brand.copy.someoneElseTitle}
           detail={brand.copy.someoneElseDetail}
           on={forSomeoneElse}
+          nameValue={patientName}
           ageValue={ageValue}
           error={ageState.error}
           onToggle={toggleSomeoneElse}
-            onAgeChange={(value) => {
-            setAgeValue(value);
+          onNameChange={changePatientName}
+          onAgeChange={(value) => {
+            setAgeValue(value.replace(/\D/g, "").slice(0, 3));
             setDoctorId(null);
             setSlot(null);
           }}
@@ -381,17 +403,21 @@ function SomeoneElse({
   title,
   detail,
   on,
+  nameValue,
   ageValue,
   error,
   onToggle,
+  onNameChange,
   onAgeChange,
 }: {
   title: string;
   detail: string;
   on: boolean;
+  nameValue: string;
   ageValue: string;
   error: string | null;
   onToggle: () => void;
+  onNameChange: (value: string) => void;
   onAgeChange: (value: string) => void;
 }) {
   return (
@@ -419,8 +445,19 @@ function SomeoneElse({
         </span>
       </button>
       {on ? (
-        <div id="patient-age" className="mt-5 border-t border-line pt-5">
-          <label className="grid max-w-xs gap-2.5">
+        <div id="patient-age" className="mt-5 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
+          <label className="grid min-w-0 gap-2.5">
+            <span className="text-sm font-medium text-ink">
+              {"Patient's name"} <span className="font-normal text-muted">Optional</span>
+            </span>
+            <input
+              value={nameValue}
+              onChange={(event) => onNameChange(event.target.value)}
+              autoComplete="name"
+              className="min-h-12 w-full rounded-card border-2 border-[var(--brand-track)] bg-canvas px-4 py-3 text-ink focus-ring"
+            />
+          </label>
+          <label className="grid min-w-0 gap-2.5">
             <span className="text-sm font-medium text-ink">
               Patient age <span className="font-normal text-muted">Optional</span>
             </span>
@@ -428,6 +465,7 @@ function SomeoneElse({
               value={ageValue}
               onChange={(event) => onAgeChange(event.target.value)}
               inputMode="numeric"
+              maxLength={3}
               autoComplete="off"
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? "patient-age-error" : undefined}
@@ -831,18 +869,18 @@ function VisitSummary({
   patient: PatientDraft;
   timeLabel: string;
 }) {
-  const named = [patient.firstName.trim(), patient.lastName.trim()].filter((part) => Boolean(part));
-  const who = !forSomeoneElse
-    ? "You"
-    : age == null
-      ? "Someone else"
-      : `Someone else, age ${age}`;
-  const patientLabel =
-    named.length > 0
-      ? forSomeoneElse && patient.bookedBy.trim()
-        ? `${named.join(" ")}, booked by ${patient.bookedBy.trim()}`
-        : named.join(" ")
-      : who;
+  const name = [patient.firstName.trim(), patient.lastName.trim()].filter((part) => part.length > 0).join(" ");
+  const booker = patient.bookedBy.trim();
+  const subject = !forSomeoneElse
+    ? name || "You"
+    : name
+      ? age == null
+        ? name
+        : `${name}, age ${age}`
+      : age == null
+        ? "Someone else"
+        : `Someone else, age ${age}`;
+  const patientLabel = forSomeoneElse && booker ? `${subject}, booked by ${booker}` : subject;
   const place = doctor ? placeLabel(doctor, locations) : null;
   const rows = [
     { label: "Patient", value: patientLabel },
