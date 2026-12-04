@@ -36,6 +36,7 @@ export function ScheduleStep({
   doctorId,
   slotId,
   patient,
+  note,
   onBack,
   onDoctor,
   onSlot,
@@ -53,11 +54,12 @@ export function ScheduleStep({
   doctorId: string | null;
   slotId: string | null;
   patient: PatientDraft;
+  note: string | null;
   onBack: () => void;
   onDoctor: (id: string) => void;
   onSlot: (slot: Slot | null) => void;
   onPatient: (patient: PatientDraft) => void;
-  onBooked: (receipt: { id: string; start: string; mode: Slot["mode"]; doctorId: string }) => void;
+  onBooked: (receipt: { id: string; slotId: string; start: string; mode: Slot["mode"]; doctorId: string }) => void;
 }) {
   const money = new Intl.NumberFormat("en-GB", {
     style: "currency",
@@ -83,6 +85,11 @@ export function ScheduleStep({
         <p className="mt-3 max-w-xl text-muted">
           {symptom ? symptom.label : specialty.name}. Pick a clinician, then an open time.
         </p>
+        {note ? (
+          <p role="status" className="mt-4 max-w-xl break-words rounded-card border border-line bg-surface px-4 py-3 text-ink">
+            {note}
+          </p>
+        ) : null}
       </div>
 
       <section className="grid min-w-0 gap-3">
@@ -239,7 +246,7 @@ function SelectedDoctor({
   forSomeoneElse: boolean;
   onSlot: (slot: Slot | null) => void;
   onPatient: (patient: PatientDraft) => void;
-  onBooked: (receipt: { id: string; start: string; mode: Slot["mode"]; doctorId: string }) => void;
+  onBooked: (receipt: { id: string; slotId: string; start: string; mode: Slot["mode"]; doctorId: string }) => void;
 }) {
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -332,7 +339,13 @@ function SelectedDoctor({
         ...(reason ? { reason } : {}),
       });
       if (result.ok) {
-        onBooked({ id: result.id, start: result.start, mode: result.mode, doctorId: doctor.id });
+        onBooked({
+          id: result.id,
+          slotId: result.slotId,
+          start: result.start,
+          mode: result.mode,
+          doctorId: doctor.id,
+        });
         return;
       }
       if (result.code === "SLOT_TAKEN") {

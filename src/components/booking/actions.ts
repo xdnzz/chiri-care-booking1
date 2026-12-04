@@ -1,6 +1,6 @@
 "use server";
 
-import { ApiError, bookAppointment, getAvailability } from "@/data/api";
+import { ApiError, bookAppointment, cancelAppointment, getAvailability } from "@/data/api";
 import type { BookingRequest, Slot } from "@/data/api";
 
 async function readWithRetry<T>(read: () => Promise<T>): Promise<T> {
@@ -30,7 +30,7 @@ export async function loadSlots(
 }
 
 export async function reserveSlot(request: BookingRequest): Promise<
-  | { ok: true; id: string; start: string; mode: Slot["mode"] }
+  | { ok: true; id: string; slotId: string; start: string; mode: Slot["mode"] }
   | {
       ok: false;
       code: "SLOT_TAKEN" | "VALIDATION" | "NETWORK" | "NOT_FOUND" | "UNKNOWN";
@@ -44,6 +44,7 @@ export async function reserveSlot(request: BookingRequest): Promise<
     return {
       ok: true,
       id: appointment.id,
+      slotId: appointment.slot.id,
       start: appointment.slot.start,
       mode: appointment.slot.mode,
     };
@@ -70,5 +71,18 @@ export async function reserveSlot(request: BookingRequest): Promise<
       slots: [],
       refreshed: false,
     };
+  }
+}
+
+export async function releaseSlot(
+  slotId: string,
+): Promise<{ ok: true } | { ok: false; message: string }> {
+  try {
+    await readWithRetry(() => cancelAppointment(slotId));
+    return { ok: true };
+  } catch (error) {
+    const message =
+      error instanceof ApiError ? error.message : "Something went wrong. Please try again.";
+    return { ok: false, message };
   }
 }

@@ -15,6 +15,7 @@ import {
   specialtyName,
   staffedIds,
 } from "@/components/booking/matching";
+import { ConfirmationStep, type VisitReceipt } from "@/components/booking/confirmation-step";
 import { ScheduleStep, type PatientDraft } from "@/components/booking/schedule-step";
 
 export interface TriageCatalog {
@@ -47,12 +48,9 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
     bookedBy: "",
     reason: "",
   });
-  const [receipt, setReceipt] = useState<{
-    id: string;
-    start: string;
-    mode: Slot["mode"];
-    doctorId: string;
-  } | null>(null);
+  const [receipt, setReceipt] = useState<VisitReceipt | null>(null);
+  const [cancelled, setCancelled] = useState(false);
+  const [scheduleNote, setScheduleNote] = useState<string | null>(null);
 
   const ageState = forSomeoneElse ? readAge(ageValue) : { age: null, error: null };
   const area = catalog.bodyAreas.find((item) => item.id === areaId) ?? null;
@@ -72,6 +70,8 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
     setDoctorId(null);
     setSlot(null);
     setReceipt(null);
+    setCancelled(false);
+    setScheduleNote(null);
     setStage("triage");
   }
 
@@ -125,11 +125,14 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
     staffedIds([specialty.id], catalog.doctors).length > 0;
   const summaryDoctor =
     (receipt ? catalog.doctors.find((doctor) => doctor.id === receipt.doctorId) : null) ?? chosen;
-  const timeLabel = receipt
-    ? visitTime(receipt.start, receipt.mode)
-    : slot
-      ? visitTime(slot.start, slot.mode)
-      : "Not chosen yet";
+  const timeLabel =
+    cancelled && receipt
+      ? `Cancelled · ${visitTime(receipt.start, receipt.mode)}`
+      : receipt
+        ? visitTime(receipt.start, receipt.mode)
+        : slot
+          ? visitTime(slot.start, slot.mode)
+          : "Not chosen yet";
   const activeStage =
     stage === "booked" && receipt
       ? "booked"
@@ -143,6 +146,8 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
       current.reason.trim() || !symptom ? current : { ...current, reason: symptom.label },
     );
     setReceipt(null);
+    setCancelled(false);
+    setScheduleNote(null);
     setStage("schedule");
   }
 
@@ -162,6 +167,7 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
             doctorId={chosen?.id ?? null}
             slotId={slot?.id ?? null}
             patient={patient}
+            note={scheduleNote}
             onBack={() => setStage("triage")}
             onDoctor={(id) => {
               setDoctorId(id);
@@ -171,17 +177,32 @@ export function TriageStep({ brand, catalog }: { brand: BrandConfig; catalog: Tr
             onPatient={setPatient}
             onBooked={(next) => {
               setReceipt(next);
+              setCancelled(false);
+              setScheduleNote(null);
               setSlot(null);
               setStage("booked");
             }}
           />
-        ) : activeStage === "booked" && receipt && summaryDoctor ? (
-          <BookingReceipt
+        ) : activeStage === "booked" && receipt && summaryDoctor && specialty ? (
+          <ConfirmationStep
+            specialty={specialty}
             doctor={summaryDoctor}
-            locations={catalog.locations}
+            location={catalog.locations.find((item) => item.id === summaryDoctor.locationId) ?? null}
+            patient={patient}
             receipt={receipt}
-            onAnother={() => {
+            cancelled={cancelled}
+            onRescheduled={() => {
+              setScheduleNote("Your previous time is open again. Choose a new one.");
               setReceipt(null);
+              setCancelled(false);
+              setSlot(null);
+              setStage("schedule");
+            }}
+            onCancelled={() => setCancelled(true)}
+            onBookAgain={() => {
+              setReceipt(null);
+              setCancelled(false);
+              setScheduleNote(null);
               setSlot(null);
               setStage("schedule");
             }}
@@ -797,35 +818,4 @@ function VisitSummary({
 function visitTime(start: string, mode: Slot["mode"]): string {
   const when = slotWhen(start);
   return `${when.day}, ${when.time} · ${mode === "video" ? "Video" : "In person"}`;
-}
-
-function BookingReceipt({
-  doctor,
-  locations,
-  receipt,
-  onAnother,
-}: {
-  doctor: Doctor;
-  locations: Location[];
-  receipt: { id: string; start: string; mode: Slot["mode"] };
-  onAnother: () => void;
-}) {
-  const place = placeLabel(doctor, locations);
-  return (
-    <section className="min-w-0 rounded-card border border-line bg-surface p-[var(--brand-card-pad)]">
-      <h1 className="font-display text-[length:var(--brand-title)] leading-[1.15] text-ink">Your visit is booked</h1>
-      <p className="mt-3 break-words text-ink">
-        {visitTime(receipt.start, receipt.mode)} with {clinicianName(doctor)}
-        {place ? ` at ${place}` : ""}.
-      </p>
-      <p className="mt-2 break-words text-sm text-muted">Reference {receipt.id}</p>
-      <button
-        type="button"
-        onClick={onAnother}
-        className="mt-4 inline-flex min-h-[var(--brand-control)] items-center rounded-full bg-accent px-5 font-medium text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        Choose another time
-      </button>
-    </section>
-  );
 }
