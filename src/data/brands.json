@@ -1,0 +1,20 @@
+{
+  "brands": [
+    {
+      "id": "maple",
+      "name": "Maple Family Clinic",
+      "who": "A neighborhood clinic run by the same family of doctors for 30 years",
+      "patients": "Families, many older patients, some not comfortable with technology",
+      "tone": "Warm, reassuring, plain words",
+      "keywords": ["Trusted", "Calm", "Personal"]
+    },
+    {
+      "id": "pulse",
+      "name": "Pulse",
+      "who": "A health app for busy young professionals, with clinics in three cities",
+      "patients": "25 to 40 years old, book everything from their phone in a few taps",
+      "tone": "Direct, confident, a little playful",
+      "keywords": ["Fast", "Bold", "Modern"]
+    }
+  ]
+}

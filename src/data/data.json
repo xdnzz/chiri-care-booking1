@@ -1,0 +1,4089 @@
+{
+  "meta": {
+    "version": 1,
+    "currency": "EUR",
+    "notes": [
+      "The same dataset is served under both brands.",
+      "Slots use dayOffset: the number of working days (Monday to Friday) from today. api.ts turns them into real dates.",
+      "urgency is one of: routine, soon (should be seen within a few days), emergency (must not lead to a booking)."
+    ]
+  },
+  "specialties": [
+    {
+      "id": "general-practice",
+      "name": "General practice",
+      "description": "First point of contact for most health concerns, check-ups and referrals.",
+      "videoEligible": true,
+      "durationMinutes": 20,
+      "preparation": [
+        "Photo ID and insurance card",
+        "List of current medications",
+        "Any recent test results"
+      ]
+    },
+    {
+      "id": "dermatology",
+      "name": "Dermatology",
+      "description": "Skin, hair and nail conditions.",
+      "videoEligible": true,
+      "durationMinutes": 20,
+      "preparation": [
+        "Photos of the affected area if it changes over time",
+        "List of skincare products and medications you use"
+      ]
+    },
+    {
+      "id": "rheumatology",
+      "name": "Rheumatology",
+      "description": "Joint, muscle and bone conditions, including chronic back pain and arthritis.",
+      "videoEligible": false,
+      "durationMinutes": 30,
+      "preparation": [
+        "Previous X-rays or scans",
+        "Notes on when the pain is worst (morning, night, after effort)"
+      ]
+    },
+    {
+      "id": "cardiology",
+      "name": "Cardiology",
+      "description": "Heart and circulation.",
+      "videoEligible": false,
+      "durationMinutes": 30,
+      "preparation": [
+        "List of current medications",
+        "Recent blood test results",
+        "Blood pressure readings if you track them"
+      ]
+    },
+    {
+      "id": "neurology",
+      "name": "Neurology",
+      "description": "Brain, nerves and headaches.",
+      "videoEligible": true,
+      "durationMinutes": 30,
+      "preparation": [
+        "A short diary of your symptoms (when, how long, what helps)",
+        "List of current medications"
+      ]
+    },
+    {
+      "id": "gastroenterology",
+      "name": "Gastroenterology",
+      "description": "Stomach, digestion and bowel.",
+      "videoEligible": true,
+      "durationMinutes": 30,
+      "preparation": [
+        "Notes on what you eat when symptoms appear",
+        "Recent blood or stool test results"
+      ]
+    },
+    {
+      "id": "ent",
+      "name": "Ear, nose and throat",
+      "description": "Hearing, sinuses, throat and voice.",
+      "videoEligible": false,
+      "durationMinutes": 20,
+      "preparation": [
+        "Previous hearing tests, if any"
+      ]
+    },
+    {
+      "id": "ophthalmology",
+      "name": "Ophthalmology",
+      "description": "Eyes and vision.",
+      "videoEligible": false,
+      "durationMinutes": 30,
+      "preparation": [
+        "Your current glasses or contact lens prescription",
+        "Sunglasses: your pupils may be dilated",
+        "Someone to drive you home"
+      ]
+    },
+    {
+      "id": "gynecology",
+      "name": "Gynecology",
+      "description": "Women's reproductive health.",
+      "videoEligible": true,
+      "durationMinutes": 30,
+      "preparation": [
+        "Date of your last period",
+        "List of current medications or contraception"
+      ]
+    },
+    {
+      "id": "pediatrics",
+      "name": "Pediatrics",
+      "description": "Health of babies, children and teenagers.",
+      "videoEligible": true,
+      "durationMinutes": 20,
+      "preparation": [
+        "The child's health record booklet",
+        "Vaccination record",
+        "A favourite toy or book for the waiting room"
+      ]
+    },
+    {
+      "id": "physiotherapy",
+      "name": "Physiotherapy",
+      "description": "Movement, rehabilitation and pain relief through exercise.",
+      "videoEligible": false,
+      "durationMinutes": 45,
+      "preparation": [
+        "Comfortable clothes you can move in",
+        "Your doctor's referral, if you have one"
+      ]
+    },
+    {
+      "id": "mental-health",
+      "name": "Mental health",
+      "description": "Psychological support for stress, anxiety, low mood and sleep.",
+      "videoEligible": true,
+      "durationMinutes": 50,
+      "preparation": []
+    },
+    {
+      "id": "endocrinology",
+      "name": "Endocrinology",
+      "description": "Hormones, thyroid and diabetes.",
+      "videoEligible": true,
+      "durationMinutes": 30,
+      "preparation": [
+        "Recent blood test results",
+        "Blood sugar readings if you track them"
+      ]
+    }
+  ],
+  "bodyAreas": [
+    {
+      "id": "head",
+      "name": "Head"
+    },
+    {
+      "id": "eyes",
+      "name": "Eyes"
+    },
+    {
+      "id": "ear-nose-throat",
+      "name": "Ears, nose and throat"
+    },
+    {
+      "id": "chest",
+      "name": "Chest"
+    },
+    {
+      "id": "abdomen",
+      "name": "Stomach and belly"
+    },
+    {
+      "id": "back",
+      "name": "Back and neck"
+    },
+    {
+      "id": "arms-hands",
+      "name": "Arms and hands"
+    },
+    {
+      "id": "legs-feet",
+      "name": "Legs and feet"
+    },
+    {
+      "id": "skin",
+      "name": "Skin"
+    },
+    {
+      "id": "pelvis",
+      "name": "Pelvis and bladder"
+    },
+    {
+      "id": "mind",
+      "name": "Mood and sleep"
+    },
+    {
+      "id": "mouth",
+      "name": "Mouth and teeth"
+    },
+    {
+      "id": "general",
+      "name": "Whole body"
+    }
+  ],
+  "symptoms": [
+    {
+      "id": "headache-recurring",
+      "label": "Headaches that keep coming back",
+      "bodyAreaIds": [
+        "head"
+      ],
+      "specialtyIds": [
+        "general-practice",
+        "neurology"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "migraine-aura",
+      "label": "Headache with flashing lights or blurred vision",
+      "bodyAreaIds": [
+        "head",
+        "eyes"
+      ],
+      "specialtyIds": [
+        "neurology",
+        "ophthalmology"
+      ],
+      "urgency": "soon"
+    },
+    {
+      "id": "sudden-severe-headache",
+      "label": "Sudden, severe headache unlike any before",
+      "bodyAreaIds": [
+        "head"
+      ],
+      "specialtyIds": [],
+      "urgency": "emergency",
+      "emergencyAdvice": "This can be a medical emergency. Do not book an appointment: call emergency services (112) now."
+    },
+    {
+      "id": "face-droop-speech",
+      "label": "Face drooping, arm weakness or trouble speaking",
+      "bodyAreaIds": [
+        "head",
+        "arms-hands",
+        "general"
+      ],
+      "specialtyIds": [],
+      "urgency": "emergency",
+      "emergencyAdvice": "This can be a medical emergency. Do not book an appointment: call emergency services (112) now."
+    },
+    {
+      "id": "dizziness",
+      "label": "Dizziness or feeling of spinning",
+      "bodyAreaIds": [
+        "head",
+        "ear-nose-throat"
+      ],
+      "specialtyIds": [
+        "general-practice",
+        "ent",
+        "neurology"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "blurred-vision",
+      "label": "Vision getting blurry over time",
+      "bodyAreaIds": [
+        "eyes"
+      ],
+      "specialtyIds": [
+        "ophthalmology"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "red-eye",
+      "label": "Red, itchy or watery eye",
+      "bodyAreaIds": [
+        "eyes"
+      ],
+      "specialtyIds": [
+        "ophthalmology",
+        "general-practice"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "sudden-vision-loss",
+      "label": "Sudden loss of vision in one eye",
+      "bodyAreaIds": [
+        "eyes"
+      ],
+      "specialtyIds": [],
+      "urgency": "emergency",
+      "emergencyAdvice": "This can be a medical emergency. Do not book an appointment: call emergency services (112) now."
+    },
+    {
+      "id": "sore-throat",
+      "label": "Sore throat",
+      "bodyAreaIds": [
+        "ear-nose-throat"
+      ],
+      "specialtyIds": [
+        "general-practice"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "ear-pain",
+      "label": "Ear pain or blocked ear",
+      "bodyAreaIds": [
+        "ear-nose-throat"
+      ],
+      "specialtyIds": [
+        "ent",
+        "general-practice"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "hearing-loss",
+      "label": "Hearing getting worse",
+      "bodyAreaIds": [
+        "ear-nose-throat"
+      ],
+      "specialtyIds": [
+        "ent"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "blocked-nose",
+      "label": "Blocked nose or sinus pressure for weeks",
+      "bodyAreaIds": [
+        "ear-nose-throat",
+        "head"
+      ],
+      "specialtyIds": [
+        "ent"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "chest-pain-breathless",
+      "label": "Chest pain or pressure, with shortness of breath",
+      "bodyAreaIds": [
+        "chest"
+      ],
+      "specialtyIds": [],
+      "urgency": "emergency",
+      "emergencyAdvice": "This can be a medical emergency. Do not book an appointment: call emergency services (112) now."
+    },
+    {
+      "id": "palpitations",
+      "label": "Heart racing or skipping beats",
+      "bodyAreaIds": [
+        "chest"
+      ],
+      "specialtyIds": [
+        "cardiology",
+        "general-practice"
+      ],
+      "urgency": "soon"
+    },
+    {
+      "id": "persistent-cough",
+      "label": "Cough lasting more than three weeks",
+      "bodyAreaIds": [
+        "chest",
+        "ear-nose-throat"
+      ],
+      "specialtyIds": [
+        "general-practice"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "severe-breathing-difficulty",
+      "label": "Struggling to breathe",
+      "bodyAreaIds": [
+        "chest"
+      ],
+      "specialtyIds": [],
+      "urgency": "emergency",
+      "emergencyAdvice": "This can be a medical emergency. Do not book an appointment: call emergency services (112) now."
+    },
+    {
+      "id": "heartburn",
+      "label": "Heartburn or acid reflux",
+      "bodyAreaIds": [
+        "abdomen",
+        "chest"
+      ],
+      "specialtyIds": [
+        "gastroenterology",
+        "general-practice"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "stomach-pain",
+      "label": "Stomach pain or cramps",
+      "bodyAreaIds": [
+        "abdomen"
+      ],
+      "specialtyIds": [
+        "general-practice",
+        "gastroenterology"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "bowel-changes",
+      "label": "Diarrhea or constipation that won't go away",
+      "bodyAreaIds": [
+        "abdomen"
+      ],
+      "specialtyIds": [
+        "gastroenterology"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "lower-back-pain",
+      "label": "Lower back pain",
+      "bodyAreaIds": [
+        "back"
+      ],
+      "specialtyIds": [
+        "general-practice",
+        "rheumatology",
+        "physiotherapy"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "stiff-neck",
+      "label": "Stiff or painful neck",
+      "bodyAreaIds": [
+        "back"
+      ],
+      "specialtyIds": [
+        "physiotherapy",
+        "rheumatology"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "joint-pain",
+      "label": "Painful or swollen joints",
+      "bodyAreaIds": [
+        "arms-hands",
+        "legs-feet"
+      ],
+      "specialtyIds": [
+        "rheumatology"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "sprain",
+      "label": "Twisted ankle or wrist",
+      "bodyAreaIds": [
+        "arms-hands",
+        "legs-feet"
+      ],
+      "specialtyIds": [
+        "general-practice",
+        "physiotherapy"
+      ],
+      "urgency": "soon"
+    },
+    {
+      "id": "numb-hands",
+      "label": "Tingling or numbness in the hands",
+      "bodyAreaIds": [
+        "arms-hands"
+      ],
+      "specialtyIds": [
+        "neurology",
+        "rheumatology"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "leg-swelling-one-side",
+      "label": "One leg suddenly swollen, red and painful",
+      "bodyAreaIds": [
+        "legs-feet"
+      ],
+      "specialtyIds": [],
+      "urgency": "emergency",
+      "emergencyAdvice": "This can be a blood clot. Do not book an appointment: call emergency services (112) now."
+    },
+    {
+      "id": "rash",
+      "label": "Rash or itchy skin",
+      "bodyAreaIds": [
+        "skin"
+      ],
+      "specialtyIds": [
+        "dermatology",
+        "general-practice"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "mole-change",
+      "label": "A mole that has changed shape or color",
+      "bodyAreaIds": [
+        "skin"
+      ],
+      "specialtyIds": [
+        "dermatology"
+      ],
+      "urgency": "soon"
+    },
+    {
+      "id": "acne",
+      "label": "Acne",
+      "bodyAreaIds": [
+        "skin"
+      ],
+      "specialtyIds": [
+        "dermatology"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "hair-loss",
+      "label": "Hair loss",
+      "bodyAreaIds": [
+        "skin",
+        "head"
+      ],
+      "specialtyIds": [
+        "dermatology",
+        "endocrinology"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "urinary-pain",
+      "label": "Pain or burning when urinating",
+      "bodyAreaIds": [
+        "pelvis"
+      ],
+      "specialtyIds": [
+        "general-practice"
+      ],
+      "urgency": "soon"
+    },
+    {
+      "id": "period-pain",
+      "label": "Painful or irregular periods",
+      "bodyAreaIds": [
+        "pelvis",
+        "abdomen"
+      ],
+      "specialtyIds": [
+        "gynecology"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "low-mood",
+      "label": "Feeling low or losing interest in things",
+      "bodyAreaIds": [
+        "mind"
+      ],
+      "specialtyIds": [
+        "mental-health",
+        "general-practice"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "anxiety",
+      "label": "Feeling anxious or on edge most days",
+      "bodyAreaIds": [
+        "mind"
+      ],
+      "specialtyIds": [
+        "mental-health"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "insomnia",
+      "label": "Trouble sleeping",
+      "bodyAreaIds": [
+        "mind"
+      ],
+      "specialtyIds": [
+        "general-practice",
+        "mental-health"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "toothache",
+      "label": "Toothache or painful gums",
+      "bodyAreaIds": [
+        "mouth"
+      ],
+      "specialtyIds": [],
+      "urgency": "routine"
+    },
+    {
+      "id": "mouth-ulcers",
+      "label": "Mouth ulcers that keep coming back",
+      "bodyAreaIds": [
+        "mouth"
+      ],
+      "specialtyIds": [
+        "general-practice",
+        "dermatology"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "fatigue",
+      "label": "Constantly tired for no clear reason",
+      "bodyAreaIds": [
+        "general"
+      ],
+      "specialtyIds": [
+        "general-practice",
+        "endocrinology"
+      ],
+      "urgency": "routine"
+    },
+    {
+      "id": "fever-child",
+      "label": "Fever in a child",
+      "bodyAreaIds": [
+        "general"
+      ],
+      "specialtyIds": [
+        "pediatrics"
+      ],
+      "urgency": "soon"
+    },
+    {
+      "id": "weight-change",
+      "label": "Unexplained weight loss or gain",
+      "bodyAreaIds": [
+        "general"
+      ],
+      "specialtyIds": [
+        "endocrinology"
+      ],
+      "urgency": "routine"
+    }
+  ],
+  "locations": [
+    {
+      "id": "riverside",
+      "name": "Riverside Clinic",
+      "address": "14 Mill Lane",
+      "city": "Lisbon",
+      "stepFreeAccess": true,
+      "parking": true,
+      "publicTransport": "Tram 28, stop Riverside"
+    },
+    {
+      "id": "old-town",
+      "name": "Old Town Practice",
+      "address": "3 Chapel Street, 2nd floor",
+      "city": "Porto",
+      "stepFreeAccess": false,
+      "parking": false,
+      "publicTransport": "Metro line D, São Bento"
+    },
+    {
+      "id": "harbour",
+      "name": "Harbour Health Hub",
+      "address": "220 Quay Road",
+      "city": "Faro",
+      "stepFreeAccess": true,
+      "parking": true,
+      "publicTransport": null
+    }
+  ],
+  "doctors": [
+    {
+      "id": "d-okafor",
+      "title": "Dr.",
+      "firstName": "Amara",
+      "lastName": "Okafor",
+      "specialtyIds": [
+        "general-practice"
+      ],
+      "locationId": "riverside",
+      "languages": [
+        "English",
+        "Portuguese",
+        "French"
+      ],
+      "acceptsNewPatients": true,
+      "offersVideo": true,
+      "yearsOfExperience": 14,
+      "fee": 45,
+      "patientAges": {
+        "min": 0,
+        "max": null
+      },
+      "bio": "Family doctor with a soft spot for prevention. Takes the time to explain, and to listen."
+    },
+    {
+      "id": "d-lindqvist",
+      "title": "Dr.",
+      "firstName": "Erik",
+      "lastName": "Lindqvist",
+      "specialtyIds": [
+        "general-practice"
+      ],
+      "locationId": "old-town",
+      "languages": [
+        "English",
+        "Swedish"
+      ],
+      "acceptsNewPatients": false,
+      "offersVideo": true,
+      "yearsOfExperience": 27,
+      "fee": 50,
+      "patientAges": {
+        "min": 16,
+        "max": null
+      },
+      "bio": "Has looked after three generations of the same families. His list is currently full."
+    },
+    {
+      "id": "d-haddad",
+      "title": "Dr.",
+      "firstName": "Leila",
+      "lastName": "Haddad",
+      "specialtyIds": [
+        "general-practice",
+        "pediatrics"
+      ],
+      "locationId": "harbour",
+      "languages": [
+        "English",
+        "Arabic",
+        "Portuguese"
+      ],
+      "acceptsNewPatients": true,
+      "offersVideo": true,
+      "yearsOfExperience": 9,
+      "fee": 45,
+      "patientAges": {
+        "min": 0,
+        "max": null
+      },
+      "bio": "General practitioner who also sees children. Parents say she is the calm in the room."
+    },
+    {
+      "id": "d-constantinescu",
+      "title": "Prof. Dr.",
+      "firstName": "Maria-Alexandra",
+      "lastName": "Constantinescu-Vandenberghe de la Fontaine",
+      "specialtyIds": [
+        "dermatology"
+      ],
+      "locationId": "riverside",
+      "languages": [
+        "English",
+        "Romanian",
+        "French",
+        "Dutch",
+        "German",
+        "Portuguese"
+      ],
+      "acceptsNewPatients": true,
+      "offersVideo": true,
+      "yearsOfExperience": 31,
+      "fee": 85,
+      "patientAges": {
+        "min": 0,
+        "max": null
+      },
+      "bio": "Professor of dermatology and author of two reference textbooks on inflammatory skin disease. Leads the skin cancer screening programme and still insists on seeing every new patient herself, which is why her first appointments tend to run a little longer than planned."
+    },
+    {
+      "id": "d-tanaka",
+      "title": "Dr.",
+      "firstName": "Kenji",
+      "lastName": "Tanaka",
+      "specialtyIds": [
+        "dermatology"
+      ],
+      "locationId": "harbour",
+      "languages": [
+        "English",
+        "Japanese"
+      ],
+      "acceptsNewPatients": true,
+      "offersVideo": false,
+      "yearsOfExperience": 6,
+      "fee": 70,
+      "patientAges": {
+        "min": 12,
+        "max": null
+      },
+      "bio": "Focuses on acne and eczema in teenagers and young adults."
+    },
+    {
+      "id": "d-moreau",
+      "title": "Dr.",
+      "firstName": "Camille",
+      "lastName": "Moreau",
+      "specialtyIds": [
+        "rheumatology"
+      ],
+      "locationId": "old-town",
+      "languages": [
+        "English",
+        "French"
+      ],
+      "acceptsNewPatients": true,
+      "offersVideo": false,
+      "yearsOfExperience": 18,
+      "fee": 80,
+      "patientAges": {
+        "min": 18,
+        "max": null
+      },
+      "bio": "Specialist in chronic back pain and arthritis. Believes in small, realistic steps."
+    },
+    {
+      "id": "d-silva",
+      "title": "Dr.",
+      "firstName": "Rui",
+      "lastName": "Silva",
+      "specialtyIds": [
+        "cardiology"
+      ],
+      "locationId": "riverside",
+      "languages": [
+        "Portuguese",
+        "English",
+        "Spanish"
+      ],
+      "acceptsNewPatients": true,
+      "offersVideo": false,
+      "yearsOfExperience": 22,
+      "fee": 95,
+      "patientAges": {
+        "min": 18,
+        "max": null
+      },
+      "bio": "Cardiologist with a particular interest in blood pressure and heart rhythm."
+    },
+    {
+      "id": "d-nowak",
+      "title": "Dr.",
+      "firstName": "Zofia",
+      "lastName": "Nowak",
+      "specialtyIds": [
+        "neurology"
+      ],
+      "locationId": "harbour",
+      "languages": [
+        "English",
+        "Polish"
+      ],
+      "acceptsNewPatients": true,
+      "offersVideo": true,
+      "yearsOfExperience": 12,
+      "fee": 90,
+      "patientAges": {
+        "min": 16,
+        "max": null
+      }
+    },
+    {
+      "id": "d-bianchi",
+      "title": "Dr.",
+      "firstName": "Luca",
+      "lastName": "Bianchi",
+      "specialtyIds": [
+        "gastroenterology"
+      ],
+      "locationId": "riverside",
+      "languages": [],
+      "acceptsNewPatients": true,
+      "offersVideo": true,
+      "yearsOfExperience": null,
+      "fee": 85,
+      "patientAges": {
+        "min": 18,
+        "max": null
+      },
+      "bio": null
+    },
+    {
+      "id": "d-ferreira",
+      "title": "Dr.",
+      "firstName": "Inês",
+      "lastName": "Ferreira",
+      "specialtyIds": [
+        "gastroenterology"
+      ],
+      "locationId": "old-town",
+      "languages": [
+        "Portuguese",
+        "English"
+      ],
+      "acceptsNewPatients": false,
+      "offersVideo": true,
+      "yearsOfExperience": 16,
+      "fee": 85,
+      "patientAges": {
+        "min": 18,
+        "max": null
+      },
+      "bio": "Digestive health specialist. Not taking new patients until further notice."
+    },
+    {
+      "id": "d-oconnor",
+      "title": "Dr.",
+      "firstName": "Siobhán",
+      "lastName": "O'Connor",
+      "specialtyIds": [
+        "ent"
+      ],
+      "locationId": "harbour",
+      "languages": [
+        "English",
+        "Irish"
+      ],
+      "acceptsNewPatients": true,
+      "offersVideo": false,
+      "yearsOfExperience": 20,
+      "fee": 75,
+      "patientAges": {
+        "min": 0,
+        "max": null
+      },
+      "bio": "Ear, nose and throat surgeon. Sees adults and children."
+    },
+    {
+      "id": "d-mensah",
+      "title": "Dr.",
+      "firstName": "Kwame",
+      "lastName": "Mensah",
+      "specialtyIds": [
+        "ophthalmology"
+      ],
+      "locationId": "riverside",
+      "languages": [
+        "English",
+        "Twi"
+      ],
+      "acceptsNewPatients": true,
+      "offersVideo": false,
+      "yearsOfExperience": 11,
+      "fee": 80,
+      "patientAges": {
+        "min": 6,
+        "max": null
+      },
+      "bio": "Eye doctor. Explains every test before he does it."
+    },
+    {
+      "id": "d-rossi",
+      "title": "Dr.",
+      "firstName": "Giulia",
+      "lastName": "Rossi",
+      "specialtyIds": [
+        "gynecology"
+      ],
+      "locationId": "old-town",
+      "languages": [
+        "English",
+        "Italian",
+        "Portuguese"
+      ],
+      "acceptsNewPatients": true,
+      "offersVideo": true,
+      "yearsOfExperience": 15,
+      "fee": 80,
+      "patientAges": {
+        "min": 14,
+        "max": null
+      },
+      "bio": "Gynecologist. No question is too small or too awkward."
+    },
+    {
+      "id": "d-li",
+      "title": "Dr.",
+      "firstName": "Wei",
+      "lastName": "Li",
+      "specialtyIds": [
+        "pediatrics"
+      ],
+      "locationId": "riverside",
+      "languages": [
+        "English",
+        "Mandarin"
+      ],
+      "acceptsNewPatients": true,
+      "offersVideo": true,
+      "yearsOfExperience": 8,
+      "fee": 55,
+      "patientAges": {
+        "min": 0,
+        "max": 17
+      },
+      "bio": "Pediatrician. Keeps stickers in every pocket."
+    },
+    {
+      "id": "d-jensen",
+      "title": null,
+      "firstName": "Mads",
+      "lastName": "Jensen",
+      "specialtyIds": [
+        "physiotherapy"
+      ],
+      "locationId": "harbour",
+      "languages": [
+        "English",
+        "Danish"
+      ],
+      "acceptsNewPatients": true,
+      "offersVideo": false,
+      "yearsOfExperience": 10,
+      "fee": 60,
+      "patientAges": {
+        "min": 12,
+        "max": null
+      },
+      "bio": "Physiotherapist and former rower. Works on backs, necks and sports injuries."
+    },
+    {
+      "id": "d-abdi",
+      "title": null,
+      "firstName": "Hodan",
+      "lastName": "Abdi",
+      "specialtyIds": [
+        "mental-health"
+      ],
+      "locationId": "old-town",
+      "languages": [
+        "English",
+        "Somali",
+        "Arabic"
+      ],
+      "acceptsNewPatients": true,
+      "offersVideo": true,
+      "yearsOfExperience": 13,
+      "fee": 70,
+      "patientAges": {
+        "min": 18,
+        "max": null
+      },
+      "bio": "Clinical psychologist. Works with anxiety, low mood and sleep. First sessions are unhurried."
+    },
+    {
+      "id": "d-petrov",
+      "title": "Dr.",
+      "firstName": "Nikolai",
+      "lastName": "Petrov",
+      "specialtyIds": [
+        "general-practice"
+      ],
+      "locationId": "riverside",
+      "languages": [
+        "English",
+        "Russian",
+        "Bulgarian"
+      ],
+      "acceptsNewPatients": true,
+      "offersVideo": false,
+      "yearsOfExperience": 3,
+      "fee": 40,
+      "patientAges": {
+        "min": 16,
+        "max": null
+      },
+      "bio": "Recently joined the practice. Often has same-week availability."
+    }
+  ],
+  "availability": [
+    {
+      "doctorId": "d-okafor",
+      "slots": [
+        {
+          "dayOffset": 1,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 1,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 1,
+          "time": "10:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 1,
+          "time": "10:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 1,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 1,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 1,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "09:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 2,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "17:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "09:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "10:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "16:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "17:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 7,
+          "time": "10:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 7,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "15:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 8,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "09:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 9,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "08:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 10,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "16:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 11,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "10:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 11,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "16:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 12,
+          "time": "09:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 12,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "16:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 12,
+          "time": "17:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 12,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "15:00",
+          "mode": "in_person"
+        }
+      ]
+    },
+    {
+      "doctorId": "d-lindqvist",
+      "slots": [
+        {
+          "dayOffset": 4,
+          "time": "15:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 4,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "09:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 5,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "17:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 5,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "09:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "09:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "13:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "09:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 8,
+          "time": "14:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 10,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "11:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 10,
+          "time": "15:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 10,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "17:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 10,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 15,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 15,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 15,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 15,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 15,
+          "time": "15:30",
+          "mode": "in_person"
+        }
+      ]
+    },
+    {
+      "doctorId": "d-haddad",
+      "slots": [
+        {
+          "dayOffset": 0,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 0,
+          "time": "10:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 0,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 0,
+          "time": "11:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 0,
+          "time": "16:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 1,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 1,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 1,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "08:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 3,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "15:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 3,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "08:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 4,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "16:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 4,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "16:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 9,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "10:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 10,
+          "time": "11:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 10,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "17:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 12,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "14:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 12,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "16:30",
+          "mode": "in_person"
+        }
+      ]
+    },
+    {
+      "doctorId": "d-constantinescu",
+      "slots": [
+        {
+          "dayOffset": 2,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "10:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 2,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "10:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 4,
+          "time": "11:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 4,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "15:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 4,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "09:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 5,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "08:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "16:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 7,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "09:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 7,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "15:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 9,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "09:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 13,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "11:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 13,
+          "time": "13:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 13,
+          "time": "14:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 13,
+          "time": "16:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 13,
+          "time": "17:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 14,
+          "time": "11:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 14,
+          "time": "16:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 14,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "17:30",
+          "mode": "video"
+        }
+      ]
+    },
+    {
+      "doctorId": "d-tanaka",
+      "slots": [
+        {
+          "dayOffset": 1,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 1,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 1,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "14:30",
+          "mode": "in_person"
+        }
+      ]
+    },
+    {
+      "doctorId": "d-moreau",
+      "slots": [
+        {
+          "dayOffset": 11,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "17:30",
+          "mode": "in_person"
+        }
+      ]
+    },
+    {
+      "doctorId": "d-silva",
+      "slots": [
+        {
+          "dayOffset": 1,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 1,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 1,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "14:30",
+          "mode": "in_person"
+        }
+      ]
+    },
+    {
+      "doctorId": "d-nowak",
+      "slots": [
+        {
+          "dayOffset": 3,
+          "time": "09:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 3,
+          "time": "13:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 3,
+          "time": "14:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 3,
+          "time": "15:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 3,
+          "time": "16:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 3,
+          "time": "16:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 4,
+          "time": "09:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 4,
+          "time": "13:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 4,
+          "time": "17:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 5,
+          "time": "14:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 5,
+          "time": "14:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 5,
+          "time": "17:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "08:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "11:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "13:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "14:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "16:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 7,
+          "time": "08:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 7,
+          "time": "14:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 7,
+          "time": "16:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 7,
+          "time": "17:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 8,
+          "time": "08:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 9,
+          "time": "11:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 9,
+          "time": "16:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 12,
+          "time": "08:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 12,
+          "time": "10:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 12,
+          "time": "17:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 13,
+          "time": "09:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 13,
+          "time": "11:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 13,
+          "time": "14:00",
+          "mode": "video"
+        }
+      ]
+    },
+    {
+      "doctorId": "d-bianchi",
+      "slots": []
+    },
+    {
+      "doctorId": "d-ferreira",
+      "slots": [
+        {
+          "dayOffset": 2,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "15:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 9,
+          "time": "17:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 10,
+          "time": "11:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 10,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "14:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 10,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "16:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 14,
+          "time": "15:30",
+          "mode": "in_person"
+        }
+      ]
+    },
+    {
+      "doctorId": "d-oconnor",
+      "slots": [
+        {
+          "dayOffset": 0,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "16:00",
+          "mode": "in_person"
+        }
+      ]
+    },
+    {
+      "doctorId": "d-mensah",
+      "slots": [
+        {
+          "dayOffset": 1,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "15:00",
+          "mode": "in_person"
+        }
+      ]
+    },
+    {
+      "doctorId": "d-rossi",
+      "slots": [
+        {
+          "dayOffset": 0,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 0,
+          "time": "09:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 0,
+          "time": "10:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 0,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 0,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 1,
+          "time": "08:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 1,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 1,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "11:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 4,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "09:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "09:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 7,
+          "time": "10:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 7,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "09:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 8,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "11:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 9,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "17:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 12,
+          "time": "09:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 12,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "13:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 12,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "16:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 14,
+          "time": "17:30",
+          "mode": "video"
+        }
+      ]
+    },
+    {
+      "doctorId": "d-li",
+      "slots": [
+        {
+          "dayOffset": 0,
+          "time": "08:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 0,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 0,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 0,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 0,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 0,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 1,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 1,
+          "time": "11:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 1,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "11:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 3,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "09:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 4,
+          "time": "11:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 4,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "15:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "13:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 7,
+          "time": "14:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 7,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "15:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 7,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "17:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 8,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 8,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "10:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 10,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "10:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 12,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "14:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 12,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "17:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 13,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "10:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 13,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "16:00",
+          "mode": "in_person"
+        }
+      ]
+    },
+    {
+      "doctorId": "d-jensen",
+      "slots": [
+        {
+          "dayOffset": 2,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 3,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 4,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "15:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "16:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 13,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "09:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "10:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 14,
+          "time": "15:30",
+          "mode": "in_person"
+        }
+      ]
+    },
+    {
+      "doctorId": "d-abdi",
+      "slots": [
+        {
+          "dayOffset": 1,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 1,
+          "time": "10:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 1,
+          "time": "14:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 1,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "11:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 2,
+          "time": "14:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 2,
+          "time": "15:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 3,
+          "time": "09:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 3,
+          "time": "13:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 5,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "10:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "13:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 5,
+          "time": "14:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 5,
+          "time": "15:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 6,
+          "time": "15:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "16:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 6,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 7,
+          "time": "14:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 7,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "08:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 9,
+          "time": "10:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 9,
+          "time": "17:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 9,
+          "time": "17:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 10,
+          "time": "08:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 10,
+          "time": "11:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 10,
+          "time": "14:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "16:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 11,
+          "time": "16:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 11,
+          "time": "17:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "10:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 12,
+          "time": "11:30",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 12,
+          "time": "15:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 12,
+          "time": "16:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 13,
+          "time": "09:00",
+          "mode": "video"
+        },
+        {
+          "dayOffset": 14,
+          "time": "13:30",
+          "mode": "in_person"
+        }
+      ]
+    },
+    {
+      "doctorId": "d-petrov",
+      "slots": [
+        {
+          "dayOffset": 0,
+          "time": "08:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 0,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 0,
+          "time": "11:30",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 0,
+          "time": "14:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 1,
+          "time": "09:00",
+          "mode": "in_person"
+        },
+        {
+          "dayOffset": 2,
+          "time": "17:30",
+          "mode": "in_person"
+        }
+      ]
+    }
+  ]
+}

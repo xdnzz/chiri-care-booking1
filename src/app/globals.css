@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--brand-font-body);
+  --font-display: var(--brand-font-display);
+  --color-canvas: var(--brand-canvas);
+  --color-surface: var(--brand-surface);
+  --color-ink: var(--brand-ink);
+  --color-muted: var(--brand-muted);
+  --color-accent: var(--brand-accent);
+  --color-on-accent: var(--brand-on-accent);
+  --color-line: var(--brand-line);
+  --color-chip: var(--brand-chip);
+  --color-on-chip: var(--brand-on-chip);
+  --radius-card: var(--brand-radius);
+}
+
+:root,
+[data-brand="maple"] {
+  color-scheme: light;
+  --brand-font-display: var(--font-fraunces), Georgia, serif;
+  --brand-font-body: var(--font-jakarta), "Segoe UI", sans-serif;
+  --brand-canvas: #f4f0e6;
+  --brand-surface: #fffdf8;
+  --brand-ink: #1c2f26;
+  --brand-muted: #4e6156;
+  --brand-accent: #1b4332;
+  --brand-on-accent: #f4f0e6;
+  --brand-line: #d9d0c1;
+  --brand-chip: #e4efe7;
+  --brand-on-chip: #1b4332;
+  --brand-radius: 1.25rem;
+  --brand-control: 3.25rem;
+  --brand-card-pad: 1.25rem;
+  --brand-gap: 1.5rem;
+  --brand-title: clamp(2.4rem, 4vw, 3.5rem);
+  --brand-shadow: 0 18px 40px rgb(27 67 50 / 0.08);
+}
+
+[data-brand="pulse"] {
+  color-scheme: light;
+  --brand-font-display: var(--font-geist), "Segoe UI", sans-serif;
+  --brand-font-body: var(--font-geist), "Segoe UI", sans-serif;
+  --brand-canvas: #f5f6f8;
+  --brand-surface: #ffffff;
+  --brand-ink: #0f1115;
+  --brand-muted: #475569;
+  --brand-accent: #0f1115;
+  --brand-on-accent: #ffffff;
+  --brand-line: #e2e8f0;
+  --brand-chip: #ecfdf5;
+  --brand-on-chip: #059669;
+  --brand-radius: 0.75rem;
+  --brand-control: 2.5rem;
+  --brand-card-pad: 1rem;
+  --brand-gap: 0.75rem;
+  --brand-title: 2rem;
+  --brand-shadow: 0 1px 2px rgb(15 17 21 / 0.05);
+}
